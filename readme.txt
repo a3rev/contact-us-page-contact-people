@@ -3,7 +3,7 @@
 Contributors: a3rev, nguyencongtuan
 Tags: Contact Us, Contact Us Page, WordPress Contact Us, People Contact, Contact Forms
 Requires at least: 6.0
-Tested up to: 7.0
+Tested up to: 7.2
 Stable tag: 3.8.4
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -136,6 +136,7 @@ Want to add a new language to WP Email Template! You can contribute via [transla
 
 = 3.8.4 - 2026/12/10 =
 * Fix - WordPress 7.2: the a3 menu icon in the admin sidebar now lines up with its label instead of sitting too high
+* Tweak - Tested for compatibility with WordPress 7.2
 
 = 3.8.3 - 2026/06/30 =
 * This maintenance release has security hardening and minor bug fixes.
@@ -179,7 +180,7 @@ The full changelog, back to 1.0.0, is in [changelog.txt](https://plugins.svn.wor
 == Upgrade Notice ==
 
 = 3.8.4 =
-* This maintenance release fixes the position of the a3 menu icon in the admin sidebar on WordPress 7.2.
+* This maintenance release fixes the position of the a3 menu icon in the admin sidebar on WordPress 7.2, and has compatibility with WordPress 7.2.
 
 = 3.8.3 =
 * This maintenance release has security hardening and minor bug fixes. Update recommended.

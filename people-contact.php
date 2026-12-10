@@ -6,7 +6,7 @@ Version: 3.8.4
 Author: a3rev Software
 Author URI: https://a3rev.com/
 Requires at least: 6.0
-Tested up to: 7.0
+Tested up to: 7.2
 Text Domain: contact-us-page-contact-people
 Domain Path: /languages
 License: GPLv2 or later

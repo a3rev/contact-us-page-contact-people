@@ -266,7 +266,7 @@ class Hook_Filter
 	}
 
 	public static function admin_sidebar_menu_css() {
-		wp_enqueue_style( 'a3rev-people-contact-admin-sidebar-menu-style', PEOPLE_CONTACT_CSS_URL . '/admin_sidebar_menu.css' );
+		wp_enqueue_style( 'a3rev-people-contact-admin-sidebar-menu-style', PEOPLE_CONTACT_CSS_URL . '/admin_sidebar_menu.css', array(), PEOPLE_CONTACT_VERSION );
 	}
 
 	public static function plugin_extension_box( $boxes = array() ) {

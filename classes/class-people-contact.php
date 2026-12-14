@@ -60,8 +60,6 @@ class Main {
 		$img_output = '<img width="80" class="a3-notlazy wp-image-'.esc_attr( $c_attachment_id ).'" src="'.esc_url( $src ).'" alt="'.esc_attr( $alt ).'" />';
 		if ( function_exists( 'wp_filter_content_tags' ) ) {
 			$img_output = wp_filter_content_tags( $img_output );
-		} elseif ( function_exists( 'wp_make_content_images_responsive' ) ) {
-			$img_output = wp_filter_content_tags( $img_output );
 		}
 
 		$name_required    = false;
@@ -639,8 +637,6 @@ class Main {
 				$img_output = '<img class="contact-people-image wp-image-'.esc_attr( $c_attachment_id ).'" src="'.esc_url( $src ).'" alt="'.esc_attr( $alt ).'" />';
 				if ( function_exists( 'wp_filter_content_tags' ) ) {
 					$img_output = wp_filter_content_tags( $img_output );
-				} elseif ( function_exists( 'wp_make_content_images_responsive' ) ) {
-					$img_output = wp_filter_content_tags( $img_output );
 				}
 
 				if ( $people_contact_grid_view_layout['thumb_image_position'] == 'top' && $people_contact_grid_view_layout['item_title_position'] == 'below' ) {
@@ -771,8 +767,6 @@ class Main {
 				$html .= '<div class="people-content-item">';
 				$img_output = '<img class="contact-people-image wp-image-'.esc_attr( $c_attachment_id ).'" src="'.esc_url( $src ).'" alt="'.esc_attr( $alt ).'" />';
 				if ( function_exists( 'wp_filter_content_tags' ) ) {
-					$img_output = wp_filter_content_tags( $img_output );
-				} elseif ( function_exists( 'wp_make_content_images_responsive' ) ) {
 					$img_output = wp_filter_content_tags( $img_output );
 				}
 				if ( $people_contact_grid_view_layout['thumb_image_position'] == 'top' && $people_contact_grid_view_layout['item_title_position'] == 'below' ) {

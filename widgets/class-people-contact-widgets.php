@@ -123,7 +123,7 @@ class Widget extends \WP_Widget {
 						<?php $title = str_replace('&#8211;','-',$title); ?>
 						<?php $title = str_replace('&#8217;',"`",$title); ?>
 						<?php $title = str_replace('&#038;','&',$title); ?>
-						var the_title = '<?php echo esc_js( html_entity_decode( $title ) ); ?>';
+						var the_title = <?php echo wp_json_encode( html_entity_decode( stripslashes( $title ) ), JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP ); ?>;
 
 					<?php
 					if(is_page()){

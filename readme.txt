@@ -4,9 +4,9 @@ Contributors: a3rev, nguyencongtuan
 Tags: Contact Us, Contact Us Page, WordPress Contact Us, People Contact, Contact Forms
 Requires at least: 6.0
 Tested up to: 7.2
-Stable tag: 3.8.4
-License: GPLv3
-License URI: http://www.gnu.org/licenses/gpl-3.0.html
+Stable tag: 3.8.5
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Easily and instantly create an interesting, stylish, professional and highly functional Contact Us Page for any WordPress Theme.
 
@@ -134,6 +134,9 @@ Want to add a new language to WP Email Template! You can contribute via [transla
 
 == Changelog ==
 
+= 3.8.5 - 2026/12/14 =
+* Tweak - Coding standards update from a WordPress Plugin Check review: output escaping, translation strings, database queries and asset loading. Tested for compatibility with WordPress 7.2
+
 = 3.8.4 - 2026/12/10 =
 * Fix - WordPress 7.2: the a3 menu icon in the admin sidebar now lines up with its label instead of sitting too high
 * Tweak - The admin menu stylesheet now loads with the plugin version, so browsers fetch the updated file after each update
@@ -179,6 +182,9 @@ Want to add a new language to WP Email Template! You can contribute via [transla
 The full changelog, back to 1.0.0, is in [changelog.txt](https://plugins.svn.wordpress.org/contact-us-page-contact-people/trunk/changelog.txt).
 
 == Upgrade Notice ==
+
+= 3.8.5 =
+* This maintenance release has coding standards updates and compatibility with WordPress 7.2.
 
 = 3.8.4 =
 * This maintenance release fixes the position of the a3 menu icon in the admin sidebar on WordPress 7.2, and has compatibility with WordPress 7.2.

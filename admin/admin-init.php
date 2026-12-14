@@ -283,7 +283,7 @@ class Admin_Init extends Admin_UI
 			$separate_text = '';
 			$activated_first_subtab = false;
 			foreach ( $subtabs as $subtab ) {
-				echo '<li>' . esc_html( $separate_text ) . '<a href="#' . trim( esc_attr( $subtab['name'] ) ) . '" class="';
+				echo '<li>' . esc_html( $separate_text ) . '<a href="#' . esc_attr( trim( $subtab['name'] ) ) . '" class="';
 				if ( $current_subtab == '' && $activated_first_subtab === false ) {
 					echo 'current';
 					$activated_first_subtab = true;
@@ -303,7 +303,7 @@ class Admin_Init extends Admin_UI
         <?php
 			foreach ( $subtabs as $subtab ) {
 		?>
-        	<div class="section" id="<?php echo trim( esc_attr( $subtab['name'] ) ); ?>">
+        	<div class="section" id="<?php echo esc_attr( trim( $subtab['name'] ) ); ?>">
             <?php if ( isset( $subtab['callback_function'] ) && !empty( $subtab['callback_function'] ) ) call_user_func( $subtab['callback_function'] ); ?>
             </div>
         <?php

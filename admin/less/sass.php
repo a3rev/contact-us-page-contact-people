@@ -117,7 +117,7 @@ class Less_Sass
             $sass_data = str_replace(': px', ': 0px', $sass_data);
 
             $less_file = $_upload_dir['basedir'] . '/sass/' . $filename . '.less';
-            if (is_writable($less_file)) {
+            if ($wp_filesystem->is_writable($less_file)) {
 
                 if (!class_exists('Compile_Less_Sass'))
                     include( dirname( __FILE__ ) . '/compile_less_sass_class.php');

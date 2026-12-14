@@ -63,10 +63,8 @@ if ( get_option( $plugin_key . '_clean_on_deletion' ) == 1 ) {
 
     $string_ids = $wpdb->get_col("SELECT id FROM {$wpdb->prefix}icl_strings WHERE context='a3 Contact People' ");
     if (is_array($string_ids) && count($string_ids) > 0) {
-        $str        = join(',', array_map('intval', $string_ids));
-        $wpdb->query("
-            DELETE s.*, t.* FROM {$wpdb->prefix}icl_strings s LEFT JOIN {$wpdb->prefix}icl_string_translations t ON s.id = t.string_id
-            WHERE s.id IN ({$str})");
-        $wpdb->query("DELETE FROM {$wpdb->prefix}icl_string_positions WHERE string_id IN ({$str})");
+        $string_ids = array_map( 'intval', $string_ids );
+        $wpdb->query( $wpdb->prepare( "DELETE s.*, t.* FROM {$wpdb->prefix}icl_strings s LEFT JOIN {$wpdb->prefix}icl_string_translations t ON s.id = t.string_id WHERE s.id IN (" . implode( ',', array_fill( 0, count( $string_ids ), '%d' ) ) . ")", $string_ids ) );
+        $wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->prefix}icl_string_positions WHERE string_id IN (" . implode( ',', array_fill( 0, count( $string_ids ), '%d' ) ) . ")", $string_ids ) );
     }
 }

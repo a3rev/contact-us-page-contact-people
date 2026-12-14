@@ -1781,7 +1781,7 @@ class a3_lessc {
 			$parser->count = 0;
 			$parser->buffer = (string)$strValue;
 			if (!$parser->propertyValue($value)) {
-				throw new Exception("failed to parse passed in variable $name: $strValue");
+				throw new Exception( esc_html( "failed to parse passed in variable $name: $strValue" ) );
 			}
 
 			$this->set($name, $value);
@@ -1828,7 +1828,7 @@ class a3_lessc {
 	public function compileFile($fname, $outFname = null) {
 		global $wp_filesystem;
 		if (!is_readable($fname)) {
-			throw new Exception('load error: failed to find '.$fname);
+			throw new Exception( esc_html( 'load error: failed to find '.$fname ) );
 		}
 
 		$pi = pathinfo($fname);
@@ -2017,7 +2017,7 @@ class a3_lessc {
 		if ($this->sourceLoc >= 0) {
 			$this->sourceParser->throwError($msg, $this->sourceLoc);
 		}
-		throw new exception($msg);
+		throw new exception( esc_html( $msg ) );
 	}
 
 	// compile file $in to file $out if $in is newer than $out
@@ -3483,9 +3483,9 @@ class a3_lessc_parser {
 
 		// TODO this depends on $this->count
 		if ($this->peek("(.*?)(\n|$)", $m, $count)) {
-			throw new exception("$msg: failed at `$m[1]` $loc");
+			throw new exception( esc_html( "$msg: failed at `$m[1]` $loc" ) );
 		} else {
-			throw new exception("$msg: $loc");
+			throw new exception( esc_html( "$msg: $loc" ) );
 		}
 	}
 
@@ -3625,6 +3625,7 @@ class a3_lessc_formatter_classic {
 		return false;
 	}
 
+	// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- writes compiled CSS into the output buffer opened by lessc::compile(); the buffer is saved to a stylesheet file, never sent to the page, and HTML escaping would corrupt the CSS.
 	public function block($block) {
 		if ($this->isEmpty($block)) return;
 
@@ -3678,6 +3679,7 @@ class a3_lessc_formatter_classic {
 			$this->indentLevel--;
 		}
 	}
+	// phpcs:enable WordPress.Security.EscapeOutput.OutputNotEscaped
 }
 
 class a3_lessc_formatter_compressed extends a3_lessc_formatter_classic {

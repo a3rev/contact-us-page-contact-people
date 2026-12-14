@@ -60,9 +60,9 @@ class Widget extends \WP_Widget {
 		}
 
 		wp_enqueue_script('maps-googleapis','https://maps.googleapis.com/maps/api/js?v=3.exp' . $google_map_api_key );
+		wp_enqueue_script( 'people-contact-widget-markers', PEOPLE_CONTACT_JS_URL . '/markers.js', array( 'jquery' ), PEOPLE_CONTACT_VERSION, true );
 		?>
 		<div id="single_map_people_contact" style="width:100%; height: <?php echo (int) $map_height; ?>px"></div>
-		<script src="<?php echo PEOPLE_CONTACT_JS_URL; ?>/markers.js" type="text/javascript"></script>
 		<script type="text/javascript">
 			jQuery(document).ready(function(){
 				function initialize() {
@@ -97,11 +97,11 @@ class Widget extends \WP_Widget {
 
 					$latlng_center = $center_lat.','.$center_lng;
 					?>
-					var myLatlng = new google.maps.LatLng(<?php echo $latlng_center; ?>);
+					var myLatlng = new google.maps.LatLng(<?php echo esc_js( $latlng_center ); ?>);
 					var myOptions = {
 					  zoom: <?php echo (int) $zoom; ?>,
 					  center: myLatlng,
-					  mapTypeId: google.maps.MapTypeId.<?php echo $type; ?>
+					  mapTypeId: google.maps.MapTypeId.<?php echo esc_js( $type ); ?>
 					};
 					var map = new google.maps.Map(document.getElementById("single_map_people_contact"),  myOptions);
 					<?php if($widget_maps_scroll == 'true'){ ?>
@@ -111,19 +111,19 @@ class Widget extends \WP_Widget {
 					<?php if($mode == 'directions'){ ?>
 					directionsPanel = document.getElementById("featured-route");
 					directions = new GDirections(map, directionsPanel);
-					directions.load("from: <?php echo $from; ?> to: <?php echo $to; ?>" <?php if($walking == 'on'){ echo $extra_params;} ?>);
+					directions.load("from: <?php echo esc_js( $from ); ?> to: <?php echo esc_js( $to ); ?>" <?php if($walking == 'on'){ echo esc_js( $extra_params );} ?>);
 					<?php
 					} else { ?>
 
-						var point = new google.maps.LatLng(<?php echo $latlng_center; ?>);
-						var root = "<?php echo PEOPLE_CONTACT_URL.'/assets'; ?>";
+						var point = new google.maps.LatLng(<?php echo esc_js( $latlng_center ); ?>);
+						var root = "<?php echo esc_url( PEOPLE_CONTACT_URL . '/assets' ); ?>";
 						var callout = '<?php echo esc_js( preg_replace("/[\n\r]/","<br/>",$people_contact_widget_maps['widget_maps_callout_text']) ); ?>';
-						var the_link = '<?php echo get_permalink(get_the_id()); ?>';
+						var the_link = '<?php echo esc_url( get_permalink( get_the_id() ) ); ?>';
 						<?php $title = str_replace(array('&#8220;','&#8221;'),'"', $marker_title); ?>
 						<?php $title = str_replace('&#8211;','-',$title); ?>
 						<?php $title = str_replace('&#8217;',"`",$title); ?>
 						<?php $title = str_replace('&#038;','&',$title); ?>
-						var the_title = '<?php echo html_entity_decode($title) ?>';
+						var the_title = '<?php echo esc_js( html_entity_decode( $title ) ); ?>';
 
 					<?php
 					if(is_page()){
@@ -149,7 +149,7 @@ class Widget extends \WP_Widget {
 
 						directionsPanel = document.getElementById("featured-route");
 						directions = new GDirections(map, directionsPanel);
-						directions.load("from: <?php echo esc_js( sanitize_text_field( wp_unslash( $_POST['woo_maps_directions_search'] ) ) ); ?> to: <?php echo $address; ?>" <?php if($walking == 'on'){ echo $extra_params;} ?>);
+						directions.load("from: <?php echo esc_js( sanitize_text_field( wp_unslash( $_POST['woo_maps_directions_search'] ) ) ); ?> to: <?php echo esc_js( $address ); ?>" <?php if($walking == 'on'){ echo esc_js( $extra_params );} ?>);
 
 
 
@@ -163,7 +163,7 @@ class Widget extends \WP_Widget {
 						var travelmodesetting = google.maps.DirectionsTravelMode.DRIVING;
 						<?php } ?>
 						var start = '<?php echo esc_js( sanitize_text_field( wp_unslash( $_POST['woo_maps_directions_search'] ) ) ); ?>';
-						var end = '<?php echo $address; ?>';
+						var end = '<?php echo esc_js( $address ); ?>';
 						var request = {
 							origin:start,
 							destination:end,
@@ -290,14 +290,14 @@ class Widget extends \WP_Widget {
 					jQuery( '.requiredField').each(function() {
 						if(jQuery(this).val().trim() == '') {
 							var labelText = jQuery(this).prev( 'label').text();
-							jQuery(this).parent().append( '<span class="error"><?php _e( 'You forgot to enter your', 'contact-us-page-contact-people' ); ?> '+labelText+'.</span>' );
+							jQuery(this).parent().append( '<span class="error"><?php echo esc_js( __( 'You forgot to enter your', 'contact-us-page-contact-people' ) ); ?> '+labelText+'.</span>' );
 							jQuery(this).addClass( 'inputError' );
 							hasError = true;
 						} else if(jQuery(this).hasClass( 'email')) {
 							var emailReg = /^([\w-\.]+@([\w-]+\.)+[\w-]{2,4})?$/;
 							if(!emailReg.test(jQuery(this).val().trim())) {
 								var labelText = jQuery(this).prev( 'label').text();
-								jQuery(this).parent().append( '<span class="error"><?php _e( 'You entered an invalid', 'contact-us-page-contact-people' ); ?> '+labelText+'.</span>' );
+								jQuery(this).parent().append( '<span class="error"><?php echo esc_js( __( 'You entered an invalid', 'contact-us-page-contact-people' ) ); ?> '+labelText+'.</span>' );
 								jQuery(this).addClass( 'inputError' );
 								hasError = true;
 							}
@@ -322,7 +322,7 @@ class Widget extends \WP_Widget {
 						var formInput = jQuery(this).serialize();
 						jQuery.post(jQuery(this).attr( 'action'),formInput, function(data){
 							jQuery( 'form#contactForm').slideUp( "fast", function() {
-								jQuery(this).before( '<p class="tick"><?php _e( '<strong>Thanks!</strong> Your email was successfully sent.', 'contact-us-page-contact-people' ); ?></p>' );
+								jQuery(this).before( '<p class="tick"><?php echo wp_kses_post( __( '<strong>Thanks!</strong> Your email was successfully sent.', 'contact-us-page-contact-people' ) ); ?></p>' );
 							});
 						});
 					} else {
@@ -337,7 +337,7 @@ class Widget extends \WP_Widget {
 			</script>
             <div class="people_contact_widget_container">
 	            <?php if ($people_contact_widget_content_before_maps != '') { ?>
-	            <div class="content_before_maps"><?php echo wpautop( wptexturize( stripslashes( $people_contact_widget_content_before_maps ) ) );?></div>
+	            <div class="content_before_maps"><?php echo wp_kses_post( wpautop( wptexturize( stripslashes( $people_contact_widget_content_before_maps ) ) ) );?></div>
 	            <?php } ?>
 				<?php
 				$geocoords = $people_contact_widget_maps['widget_location'];
@@ -348,7 +348,7 @@ class Widget extends \WP_Widget {
 				<?php } ?>
 	            <?php if ($people_contact_widget_content_after_maps != '') { ?>
 	            <div style="clear:both;"></div>
-	            <div class="content_after_maps"><?php echo wpautop( wptexturize( stripslashes( $people_contact_widget_content_after_maps ) ) );?></div>
+	            <div class="content_after_maps"><?php echo wp_kses_post( wpautop( wptexturize( stripslashes( $people_contact_widget_content_after_maps ) ) ) );?></div>
 	            <?php } ?>
 				<?php
 				$phone_icon = $people_contact_grid_view_icon['grid_view_icon_phone'];
@@ -361,7 +361,7 @@ class Widget extends \WP_Widget {
 				if( trim($email_icon ) == '' ) $email_icon = PEOPLE_CONTACT_IMAGE_URL.'/p_icon_email.png';
 				if( isset( $emailSent ) && $emailSent == true ) { ?>
 					<p class="info">
-					  <?php _e( 'Your email was successfully sent.', 'contact-us-page-contact-people' ); ?>
+					  <?php esc_html_e( 'Your email was successfully sent.', 'contact-us-page-contact-people' ); ?>
 					</p>
 				<?php } else { ?>
 					<div style="clear:both;"></div>
@@ -373,22 +373,22 @@ class Widget extends \WP_Widget {
 						  <?php } ?>
 						  <?php if (isset($people_contact_widget_information['widget_info_phone']) && $people_contact_widget_information['widget_info_phone'] != '' ) { ?>
 						  <li>
-							<span><img src="<?php echo esc_url( $phone_icon );?>" /></span><?php _e('Phone:', 'contact-us-page-contact-people' ); ?>
+							<span><img src="<?php echo esc_url( $phone_icon );?>" /></span><?php esc_html_e('Phone:', 'contact-us-page-contact-people' ); ?>
 							<?php echo esc_html( $people_contact_widget_information['widget_info_phone'] ); ?></li>
 						  <?php } ?>
 						  <?php if (isset($people_contact_widget_information['widget_info_fax']) && $people_contact_widget_information['widget_info_fax'] != '' ) { ?>
 						  <li>
-							<span><img src="<?php echo esc_url( $fax_icon );?>" /></span><?php _e('Fax:', 'contact-us-page-contact-people' ); ?>
+							<span><img src="<?php echo esc_url( $fax_icon );?>" /></span><?php esc_html_e('Fax:', 'contact-us-page-contact-people' ); ?>
 							<?php echo esc_html( $people_contact_widget_information['widget_info_fax'] ); ?></li>
 						  <?php } ?>
 	                      <?php if (isset($people_contact_widget_information['widget_info_mobile']) && $people_contact_widget_information['widget_info_mobile'] != '' ) { ?>
 						  <li>
-							<span><img src="<?php echo esc_url( $mobile_icon );?>" /></span><?php _e('Mobile:', 'contact-us-page-contact-people' ); ?>
+							<span><img src="<?php echo esc_url( $mobile_icon );?>" /></span><?php esc_html_e('Mobile:', 'contact-us-page-contact-people' ); ?>
 							<?php echo esc_html( $people_contact_widget_information['widget_info_mobile'] ); ?></li>
 						  <?php } ?>
 						  <?php if (isset($people_contact_widget_information['widget_info_email']) && $people_contact_widget_information['widget_info_email'] != '' ) { ?>
 						  <li>
-							<span><img src="<?php echo esc_url( $email_icon );?>" /></span><?php _e('Email:', 'contact-us-page-contact-people' ); ?>
+							<span><img src="<?php echo esc_url( $email_icon );?>" /></span><?php esc_html_e('Email:', 'contact-us-page-contact-people' ); ?>
 							<a href="mailto:<?php echo esc_attr( antispambot( $people_contact_widget_information['widget_info_email'] ) ); ?>"><?php echo esc_html( antispambot( $people_contact_widget_information['widget_info_email'] ) ); ?></a></li>
 						  <?php } ?>
 						</ul>
@@ -409,36 +409,36 @@ class Widget extends \WP_Widget {
 	                ?>
 					<?php if( isset( $hasError ) ) { ?>
 					<p class="alert">
-					  <?php _e( 'There was an error submitting the form.', 'contact-us-page-contact-people' ); ?>
+					  <?php esc_html_e( 'There was an error submitting the form.', 'contact-us-page-contact-people' ); ?>
 					</p>
 					<?php } ?>
 					<form action="<?php the_permalink(); ?>" id="contactForm" method="post">
 					  <ol class="forms">
 						<li>
 						  <label for="contactName">
-							<?php _e( 'Name', 'contact-us-page-contact-people' ); ?> <span class="require">*</span>
+							<?php esc_html_e( 'Name', 'contact-us-page-contact-people' ); ?> <span class="require">*</span>
 						  </label>
 						  <input type="text" name="contactName" id="contactName" value="<?php if( isset( $_POST['contactName'] ) ) { echo esc_attr( $_POST['contactName'] ); } ?>" class="txt requiredField" />
 						  <?php if($nameError != '') { ?>
-						  <span class="error"><?php echo $nameError;?></span>
+						  <span class="error"><?php echo esc_html( $nameError ); ?></span>
 						  <?php } ?>
 						</li>
 						<li>
 						  <label for="email">
-							<?php _e( 'Email', 'contact-us-page-contact-people' ); ?> <span class="require">*</span>
+							<?php esc_html_e( 'Email', 'contact-us-page-contact-people' ); ?> <span class="require">*</span>
 						  </label>
 						  <input type="text" name="email" id="email" value="<?php if( isset( $_POST['email'] ) ) { echo esc_attr( $_POST['email'] ); } ?>" class="txt requiredField email" />
 						  <?php if($emailError != '') { ?>
-						  <span class="error"><?php echo $emailError;?></span>
+						  <span class="error"><?php echo esc_html( $emailError ); ?></span>
 						  <?php } ?>
 						</li>
 						<li class="textarea">
 						  <label for="commentsText">
-							<?php _e( 'Message', 'contact-us-page-contact-people' ); ?> <span class="require">*</span>
+							<?php esc_html_e( 'Message', 'contact-us-page-contact-people' ); ?> <span class="require">*</span>
 						  </label>
 						  <textarea name="comments" id="commentsText" rows="5" class="requiredField"><?php if( isset( $_POST['comments'] ) ) { echo esc_textarea( $_POST['comments'] ); } ?></textarea>
 						  <?php if( $contactError != '' ) { ?>
-						  <span class="error"><?php echo $contactError; ?></span>
+						  <span class="error"><?php echo esc_html( $contactError ); ?></span>
 						  <?php } ?>
 						</li>
 	                    <?php if ($enable_widget_send_copy) { ?>
@@ -446,7 +446,7 @@ class Widget extends \WP_Widget {
 	                     <label>
 						  <span for="sendCopy">
 	                      	<input type="checkbox" name="sendCopy" id="sendCopy" value="true"<?php if( isset( $_POST['sendCopy'] ) && $_POST['sendCopy'] == true ) { echo ' checked="checked"'; } ?> />
-							<?php _e( 'Send a copy of this email to yourself', 'contact-us-page-contact-people' ); ?>
+							<?php esc_html_e( 'Send a copy of this email to yourself', 'contact-us-page-contact-people' ); ?>
 						  </span>
 						 </label>
 	                    </li>
@@ -456,7 +456,7 @@ class Widget extends \WP_Widget {
 	                    <?php $information_text = get_option( 'people_contact_widget_information_text', '' ); ?>
             			<?php if ( ! empty( $information_text ) ) { ?>
 	                    <li class="inline">
-	                    	<p><?php echo stripslashes( $information_text ); ?></p>
+	                    	<p><?php echo wp_kses_post( stripslashes( $information_text ) ); ?></p>
 	                    </li>
 	                    <?php } ?>
 
@@ -464,10 +464,10 @@ class Widget extends \WP_Widget {
 						<?php if ( empty( $condition_text ) ) { $condition_text = __( 'I have read and agree to the website terms and conditions', 'contact-us-page-contact-people' ); } ?>
 	                    <li class="agree_inline">
 	                     <label>
-	                     	<input type="checkbox" name="agree_terms" class="agree_terms" value="1"> <?php echo stripslashes( $condition_text ); ?>
+	                     	<input type="checkbox" name="agree_terms" class="agree_terms" value="1"> <?php echo wp_kses_post( stripslashes( $condition_text ) ); ?>
 	                     </label>
 	                      <?php if($agreeTermsError != '') { ?>
-						  <span class="error"><?php echo $agreeTermsError;?></span>
+						  <span class="error"><?php echo esc_html( $agreeTermsError ); ?></span>
 						  <?php } ?>
 	                    </li>
 	                    <?php } ?>
@@ -475,7 +475,7 @@ class Widget extends \WP_Widget {
 						<li class="buttons">
 						  <input type="hidden" name="submitted" id="submitted" value="true" />
 						  <?php wp_nonce_field( 'people_contact_widget_form', 'people_contact_widget_nonce' ); ?>
-						  <input class="submit button" type="submit" value="<?php esc_attr_e( 'Send', 'contact-us-page-contact-people' ); ?>" /> <img class="contact-site-ajax-wait" src="<?php echo PEOPLE_CONTACT_IMAGE_URL; ?>/ajax-loader2.gif" border="0" style="display:none; padding:0; margin:0; vertical-align: middle;" />
+						  <input class="submit button" type="submit" value="<?php esc_attr_e( 'Send', 'contact-us-page-contact-people' ); ?>" /> <img class="contact-site-ajax-wait" src="<?php echo esc_url( PEOPLE_CONTACT_IMAGE_URL ); ?>/ajax-loader2.gif" border="0" style="display:none; padding:0; margin:0; vertical-align: middle;" />
 						</li>
 					  </ol>
 					</form>
@@ -493,16 +493,16 @@ class Widget extends \WP_Widget {
 
 		$title = apply_filters('widget_title', empty( $instance['title'] ) ? '' : $instance['title'], $instance, $this->id_base);
 
-		echo $before_widget;
-		if ( trim($title) != '' ) echo $before_title . $title . $after_title;
+		echo wp_kses_post( $before_widget );
+		if ( trim($title) != '' ) echo wp_kses_post( $before_title . $title . $after_title );
 		$this->widget_contact_form();
-		echo $after_widget;
+		echo wp_kses_post( $after_widget );
 	}
 
 	/** @see WP_Widget->update */
 	function update( $new_instance, $old_instance ) {
 		$instance = $old_instance;
-		$instance['title'] = strip_tags($new_instance['title']);
+		$instance['title'] = wp_strip_all_tags($new_instance['title']);
 		return $instance;
 	}
 
@@ -510,9 +510,9 @@ class Widget extends \WP_Widget {
 	function form( $instance ) {
 		//Defaults
 		$instance = wp_parse_args( (array) $instance, array( 'title' => '') );
-	    $title = strip_tags($instance['title']);
+	    $title = wp_strip_all_tags($instance['title']);
 ?>
-		<p><label for="<?php echo $this->get_field_id('title'); ?>"><?php _e( 'Title:', 'contact-us-page-contact-people' ); ?></label>
+		<p><label for="<?php echo esc_attr( $this->get_field_id('title') ); ?>"><?php esc_html_e( 'Title:', 'contact-us-page-contact-people' ); ?></label>
 		<input class="widefat" id="<?php echo esc_attr( $this->get_field_id('title') ); ?>" name="<?php echo esc_attr( $this->get_field_name('title') ); ?>" type="text" value="<?php echo esc_attr( $title ); ?>" /></p>
 <?php
 	}

@@ -24,7 +24,7 @@ class Compile_Less_Sass {
 			$css_min_file       = dirname( __FILE__ ) . '/assets/css/style.min.css';
 
 		// Write less file
-    	if ( is_writable( $css_file ) && is_writable( $css_min_file ) ) {
+    	if ( $wp_filesystem->is_writable( $css_file ) && $wp_filesystem->is_writable( $css_min_file ) ) {
 
 			if ( ! class_exists( 'a3_lessc' ) ){
 				include( dirname( __FILE__ ) . '/lib/lessc.inc.php' );

@@ -36,7 +36,7 @@ class Contact_Functions
 		$to_email = esc_attr( stripslashes( $profile_data['to_email'] ) );
 			
 		if ( $people_email_inquiry_global_settings['email_from_name'] == '' )
-			$from_name = ( function_exists('icl_t') ? icl_t( 'WP',__('Blog Title','wpml-string-translation'), get_option('blogname') ) : get_option('blogname') );
+			$from_name = ( function_exists('icl_t') ? icl_t( 'WP', 'Blog Title', get_option('blogname') ) : get_option('blogname') );
 		else
 			$from_name = $people_email_inquiry_global_settings['email_from_name'];
 			
@@ -112,7 +112,7 @@ class Contact_Functions
 			$content = str_replace('[contact_email]', esc_attr( stripslashes( $profile_data['contact_email']) ), $content);
 			$content = str_replace('[contact_phone]', esc_attr( stripslashes( $profile_data['contact_phone']) ), $content);
 			
-			$your_message 	= esc_attr( stripslashes( strip_tags( $profile_data['message'] ) ) );
+			$your_message 	= esc_attr( stripslashes( wp_strip_all_tags( $profile_data['message'] ) ) );
 			$your_message 	= str_replace( '://', ':&#173;­//', $your_message );
 			$your_message 	= str_replace( '.com', '&#173;.com', $your_message );
 			$your_message 	= str_replace( '.net', '&#173;.net', $your_message );
@@ -211,7 +211,7 @@ class Contact_Functions
 			$content = str_replace('[contact_name]', esc_attr( stripslashes( $contact_data['contact_name']) ), $content);
 			$content = str_replace('[contact_email]', esc_attr( stripslashes( $contact_data['contact_email']) ), $content);
 			
-			$your_message 	= esc_attr( stripslashes( strip_tags( $contact_data['message'] ) ) );
+			$your_message 	= esc_attr( stripslashes( wp_strip_all_tags( $contact_data['message'] ) ) );
 			$your_message 	= str_replace( '://', ':&#173;­//', $your_message );
 			$your_message 	= str_replace( '.com', '&#173;.com', $your_message );
 			$your_message 	= str_replace( '.net', '&#173;.net', $your_message );
@@ -254,7 +254,7 @@ class Contact_Functions
 	public static function profile_get_from_name() {
 		global $people_email_inquiry_global_settings;
 		if ( $people_email_inquiry_global_settings['email_from_name'] == '' )
-			$from_name = ( function_exists('icl_t') ? icl_t( 'WP',__('Blog Title','wpml-string-translation'), get_option('blogname') ) : get_option('blogname') );
+			$from_name = ( function_exists('icl_t') ? icl_t( 'WP', 'Blog Title', get_option('blogname') ) : get_option('blogname') );
 		else
 			$from_name = $people_email_inquiry_global_settings['email_from_name'];
 			
@@ -274,7 +274,7 @@ class Contact_Functions
 	public static function get_from_name() {
 		global $people_contact_widget_email_contact_form;
 		if ( $people_contact_widget_email_contact_form['widget_email_from_name'] == '' )
-			$from_name = ( function_exists('icl_t') ? icl_t( 'WP',__('Blog Title','wpml-string-translation'), get_option('blogname') ) : get_option('blogname') );
+			$from_name = ( function_exists('icl_t') ? icl_t( 'WP', 'Blog Title', get_option('blogname') ) : get_option('blogname') );
 		else
 			$from_name = $people_contact_widget_email_contact_form['widget_email_from_name'];
 			
@@ -334,13 +334,13 @@ class Contact_Functions
 	<div class="modal-dialog modal-dialog-centered" role="document">
 		<div class="modal-content">
 			<div class="modal-header">
-				<div class="modal-title people_email_inquiry_contact_heading"><?php echo $inquiry_contact_heading; ?></div>
-				<span class="close" data-dismiss="modal" aria-label="<?php echo __( 'Close', 'contact-us-page-contact-people' ); ?>">
+				<div class="modal-title people_email_inquiry_contact_heading"><?php echo esc_html( $inquiry_contact_heading ); ?></div>
+				<span class="close" data-dismiss="modal" aria-label="<?php echo esc_attr__( 'Close', 'contact-us-page-contact-people' ); ?>">
 					<span aria-hidden="true">&times;</span>
 				</span>
 			</div>
 			<div class="modal-body">
-				<?php echo $profile_email_form; ?>
+				<?php echo $profile_email_form; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- form markup rendered by People_Contact::default_contact_form(), every value escaped where it is output ?>
 			</div>
 		</div>
 	</div>
@@ -448,13 +448,8 @@ class Contact_Functions
 
 	public static function get_page_id_from_shortcode( $shortcode, $option ) {
 		global $wpdb;
-		global $wp_version;
 		$page_id = get_option($option);
-		if ( version_compare( $wp_version, '4.0', '<' ) ) {
-			$shortcode = like_escape( $shortcode );
-		} else {
-			$shortcode = $wpdb->esc_like( $shortcode );
-		}
+		$shortcode = $wpdb->esc_like( $shortcode );
 		$like = '%[' . $shortcode . ']%';
 		$page_data = null;
 		if ($page_id)
@@ -497,6 +492,7 @@ class Contact_Functions
 	
 	public static function extension_shortcode() {
 		$html = '';
+		// translators: %s: Ultimate Version product page URL.
 		$html .= '<div id="a3_plugin_shortcode_extensions">'. sprintf( __( '<a href="%s" target="_blank">Ultimate Version</a> only', 'contact-us-page-contact-people' ), PEOPLE_CONTACT_ULTIMATE_URI ) .'</div>';
 		return $html;	
 	}

@@ -45,10 +45,8 @@ update_option('widget_hide_maps_frontend', $people_contact_widget_maps['widget_h
 
 global $wpdb;
 
-$sql = "ALTER TABLE " . $wpdb->prefix . "cup_cp_profiles ADD `enable_map_marker` TINYINT(1) NOT NULL DEFAULT '1' AFTER `c_about` ;";
-$wpdb->query( $sql );
+$wpdb->query( "ALTER TABLE {$wpdb->prefix}cup_cp_profiles ADD `enable_map_marker` TINYINT(1) NOT NULL DEFAULT '1' AFTER `c_about` ;" );
 
-$sql = "ALTER TABLE " . $wpdb->prefix . "cup_cp_profiles ADD `show_on_main_page` TINYINT(1) NOT NULL DEFAULT '1' AFTER `c_about` ;";
-$wpdb->query( $sql );
+$wpdb->query( "ALTER TABLE {$wpdb->prefix}cup_cp_profiles ADD `show_on_main_page` TINYINT(1) NOT NULL DEFAULT '1' AFTER `c_about` ;" );
 
 

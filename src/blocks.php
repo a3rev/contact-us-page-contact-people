@@ -99,7 +99,7 @@ class Blocks {
 				array(
 					array(
 						'slug' => 'a3rev-blocks',
-						'title' => __( 'a3rev Blocks' ),
+						'title' => __( 'a3rev Blocks', 'contact-us-page-contact-people' ),
 						'icon' => '',
 					),
 				),

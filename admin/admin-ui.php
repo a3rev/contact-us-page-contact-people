@@ -233,7 +233,7 @@ class Admin_UI
 									. "\n\n" . __( 'Quick Video showing the main (not all) enhanced features that are built into the Contact People Ultimate version', 'contact-us-page-contact-people' ),
 				'right_title'  => __( 'Developer Support and Premium Features', 'contact-us-page-contact-people' ),
 				'right_text'   => __( 'Limited Time Offer. Purchase the Premium Version Lifetime License. That is a Lifetime of maintenance updates, feature upgrades and developer support for a once only fee. Offer ending soon.', 'contact-us-page-contact-people' )
-									. "\n\n" . '<a target="_blank" href="'.$this->pro_plugin_page_url.'" class="button-primary">' . __( 'Get Premium Features and Support', '' ) . '</a>',
+									. "\n\n" . '<a target="_blank" href="'.$this->pro_plugin_page_url.'" class="button-primary">' . __( 'Get Premium Features and Support', 'contact-us-page-contact-people' ) . '</a>',
 			);
 
 		return $premium_video_data;
@@ -381,7 +381,8 @@ class Admin_UI
 	/*-----------------------------------------------------------------------------------*/
 	public function upgrade_top_message( $echo = false, $setting_id = '' ) {
 		$upgrade_top_message = sprintf( '<div class="pro_feature_top_message">'
-			. __( 'Advanced Settings - Upgrade to the <a href="%s" target="_blank">%s</a> to activate these settings.', 'contact-us-page-contact-people' )
+			// translators: %1$s: upgrade page URL, %2$s: premium version name.
+			. __( 'Advanced Settings - Upgrade to the <a href="%1$s" target="_blank">%2$s</a> to activate these settings.', 'contact-us-page-contact-people' )
 			. '</div>'
 			, apply_filters( $this->plugin_name . '_' . $setting_id . '_pro_plugin_page_url', apply_filters( $this->plugin_name . '_pro_plugin_page_url', $this->pro_plugin_page_url ) )
 			, apply_filters( $this->plugin_name . '_' . $setting_id . '_pro_version_name', apply_filters( $this->plugin_name . '_pro_version_name', __( 'Ultimate Version', 'contact-us-page-contact-people' ) ) )
@@ -399,7 +400,7 @@ class Admin_UI
 	/* Start of yellow box on right for pro fields
 	/*-----------------------------------------------------------------------------------*/
 	public function pro_fields_before( $echo = true ) {
-		echo apply_filters( $this->plugin_name . '_pro_fields_before', '<div class="pro_feature_fields">'. $this->upgrade_top_message() );
+		echo wp_kses_post( apply_filters( $this->plugin_name . '_pro_fields_before', '<div class="pro_feature_fields">'. $this->upgrade_top_message() ) );
 	}
 
 	/*-----------------------------------------------------------------------------------*/
@@ -407,7 +408,7 @@ class Admin_UI
 	/* End of yellow border for pro fields
 	/*-----------------------------------------------------------------------------------*/
 	public function pro_fields_after( $echo = true ) {
-		echo apply_filters( $this->plugin_name . '_pro_fields_after', '</div>' );
+		echo wp_kses_post( apply_filters( $this->plugin_name . '_pro_fields_after', '</div>' ) );
 	}
 
 	/*-----------------------------------------------------------------------------------*/
@@ -436,6 +437,7 @@ class Admin_UI
 			if ( false === $timeout ) {
 				$version_message = __( 'You should check now to see if have any new version is available', 'contact-us-page-contact-people' );
 			} elseif ( 'cannot_connect_api' == $version_transient ) {
+				// translators: %s: support forum URL.
 				$version_message = sprintf( __( 'Connection Failure! Please try again. If this issue persists please create a support request on the plugin <a href="%s" target="_blank">a3rev support forum</a>.', 'contact-us-page-contact-people' ), $this->support_url );
 			} else {
 				$version_info = explode( '||', $version_transient );
@@ -444,7 +446,8 @@ class Admin_UI
 					&& isset( $version_info[1] ) && $version_info[1] == 'valid'
 					&& version_compare( PEOPLE_CONTACT_VERSION , $version_info[0], '<' ) ) {
 
-						$version_message = sprintf( __( 'There is a new version <span class="a3rev-ui-new-plugin-version">%s</span> available, <a href="%s" target="_blank">update now</a> or download direct from <a href="%s" target="_blank">My Account</a> on a3rev.com', 'contact-us-page-contact-people' ),
+						// translators: %1$s: new version number, %2$s: update URL, %3$s: My Account downloads URL.
+						$version_message = sprintf( __( 'There is a new version <span class="a3rev-ui-new-plugin-version">%1$s</span> available, <a href="%2$s" target="_blank">update now</a> or download direct from <a href="%3$s" target="_blank">My Account</a> on a3rev.com', 'contact-us-page-contact-people' ),
 							$version_info[0],
 							wp_nonce_url( self_admin_url( 'update.php?action=upgrade-plugin&plugin=' . $this->plugin_path ), 'upgrade-plugin_' . $this->plugin_path ),
 							'https://a3rev.com/my-account/downloads/'

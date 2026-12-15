@@ -184,11 +184,13 @@ class Contact_Widget extends FrameWork\Admin_UI
            	),
 			array(
             	'name' 		=> __( 'Contact Us Widget', 'contact-us-page-contact-people' ),
+				// translators: %s: Widgets admin page URL.
 				'desc'		=> sprintf( __( 'This plugin includes a <a href="%s" target="_blank">Contact Us Widget</a>. Use it to add Business / Organization Details, information and a general Contact Us form to the Contact Us Page sidebar. All of the Widget settings are here on the Contact Widget tab. Use the plugins built in Contact Form or add a custom form by shortcode from a Contact Form plugin of your choice.', 'contact-us-page-contact-people' ), admin_url('widgets.php') ),
                 'type' 		=> 'heading',
            	),
 			array(
             	'name' 		=> __( 'Contact Page Sidebar', 'contact-us-page-contact-people' ),
+				// translators: %s: WooSidebars plugin URL.
 				'desc'		=> sprintf( __( 'We recommend that you create a new sidebar and assign it to the Contact Us Page. If you do you can then add the Contact Widget to that sidebar and it will only show on the Contact Us page. We recommend you install this plugin <a href="%s" target="_blank">WooSidebars</a> and use it to create the custom sidebar.', 'contact-us-page-contact-people' ), 'http://wordpress.org/plugins/woosidebars/'),
                 'type' 		=> 'heading',
            	),
@@ -412,6 +414,7 @@ class Contact_Widget extends FrameWork\Admin_UI
 				'id' 		=> 'people_contact_widget_information_text',
 				'type' 		=> 'wp_editor',
 				'textarea_rows'		=> 15,
+				// translators: %s: privacy policy page URL.
 				'default'	=> sprintf( __( 'The information you enter here will be sent directly to the recipient. It is not stored on this sites database. Read more in our <a href="%s" target="_blank">Privacy Policy</a>', 'contact-us-page-contact-people' ), $privacy_policy_url ),
 				'separate_option'	=> true,
 			),
@@ -536,7 +539,7 @@ class Contact_Widget extends FrameWork\Admin_UI
 <style>
 .a3rev_panel_container #map_canvas {
 	width: 300px;
-	height: <?php echo $people_contact_widget_maps['widget_map_height']; ?>px;
+	height: <?php echo esc_attr( $people_contact_widget_maps['widget_map_height'] ); ?>px;
 	margin-top: 5px;
 }
 </style>
@@ -547,11 +550,11 @@ var marker;
 
 function initialize(){
 //MAP
-  var latlng_center = new google.maps.LatLng(<?php echo $latlng_center; ?>);
+  var latlng_center = new google.maps.LatLng(<?php echo esc_js( $latlng_center ); ?>);
   var options = {
-	zoom: <?php echo $people_contact_widget_maps['widget_zoom_level']; ?>,
+	zoom: <?php echo absint( $people_contact_widget_maps['widget_zoom_level'] ); ?>,
 	center: latlng_center,
-	mapTypeId: google.maps.MapTypeId.<?php echo $people_contact_widget_maps['widget_map_type']; ?>
+	mapTypeId: google.maps.MapTypeId.<?php echo esc_js( $people_contact_widget_maps['widget_map_type'] ); ?>
   };
 
   map = new google.maps.Map(document.getElementById("map_canvas"), options);

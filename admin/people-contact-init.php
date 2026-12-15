@@ -1,4 +1,6 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+
 /**
  * Call this function when plugin is deactivated
  */
@@ -168,7 +170,7 @@ function people_ict_t_e( $name, $string ) {
 	global $people_contact_wpml;
 	$string = ( function_exists('icl_t') ? icl_t( $people_contact_wpml->plugin_wpml_name, $name, $string ) : $string );
 
-	echo $string;
+	echo wp_kses_post( $string );
 }
 
 function people_ict_t__( $name, $string ) {

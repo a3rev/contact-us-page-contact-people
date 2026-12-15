@@ -60,8 +60,6 @@ class Main {
 		$img_output = '<img width="80" class="a3-notlazy wp-image-'.esc_attr( $c_attachment_id ).'" src="'.esc_url( $src ).'" alt="'.esc_attr( $alt ).'" />';
 		if ( function_exists( 'wp_filter_content_tags' ) ) {
 			$img_output = wp_filter_content_tags( $img_output );
-		} elseif ( function_exists( 'wp_make_content_images_responsive' ) ) {
-			$img_output = wp_make_content_images_responsive( $img_output );
 		}
 
 		$name_required    = false;
@@ -316,7 +314,7 @@ class Main {
 			Contact_Functions::enqueue_modal_scripts();
 		}
 
-		$unique_id = rand(100,10000);
+		$unique_id = wp_rand(100,10000);
 
 		$profile_email_page_link = '#';
 
@@ -372,20 +370,20 @@ class Main {
 			var infowindow = null;
 
 			jQuery(document).ready(function() {
-				initialize<?php echo $unique_id; ?>();
+				initialize<?php echo absint( $unique_id ); ?>();
 			});
 
-			function initialize<?php echo $unique_id; ?>() {
+			function initialize<?php echo absint( $unique_id ); ?>() {
 
-				if ( sites<?php echo $unique_id; ?>.length < 1 ) return false;
+				if ( sites<?php echo absint( $unique_id ); ?>.length < 1 ) return false;
 
 				var myOptions = {
 					zoom: <?php echo (int) $zoom_level;?>,
-					mapTypeId: google.maps.MapTypeId.<?php echo $map_type;?>
+					mapTypeId: google.maps.MapTypeId.<?php echo esc_js( $map_type ); ?>
 				}
-				var map = new google.maps.Map(document.getElementById("map_canvas<?php echo $unique_id; ?>"), myOptions);
+				var map = new google.maps.Map(document.getElementById("map_canvas<?php echo absint( $unique_id ); ?>"), myOptions);
 
-				setMarkers<?php echo $unique_id; ?>(map, sites<?php echo $unique_id; ?>);
+				setMarkers<?php echo absint( $unique_id ); ?>(map, sites<?php echo absint( $unique_id ); ?>);
 				infowindow = new google.maps.InfoWindow({
 					content: "loading..."
 				});
@@ -393,7 +391,7 @@ class Main {
 				bikeLayer.setMap(map);
 			}
 
-			var sites<?php echo $unique_id; ?> = [];
+			var sites<?php echo absint( $unique_id ); ?> = [];
 			<?php
 			$i = 0;
 			if(is_array($contacts) && count($contacts) > 0 ){
@@ -439,9 +437,23 @@ class Main {
 							$value['c_email'] = '';
 						}
 					}
-					$profile_item = "['".esc_attr( stripslashes( $value['c_name']))."',".$value['c_latitude'].",".$value['c_longitude'].",".$i.",'".esc_attr( stripslashes( $value['c_address']))."',".$profile_id.",'".$src."','".trim(esc_attr( stripslashes( $value['c_phone'])))."','".esc_attr( stripslashes( $value['c_title']))."','".trim(esc_attr( stripslashes( $value['c_fax'])))."','".trim(esc_attr( stripslashes( $value['c_mobile'])))."','".trim(esc_url( stripslashes( $value['c_website'])))."','".trim(esc_attr( stripslashes( $value['c_email'])))."']";
+					$profile_item = array(
+						esc_attr( stripslashes( $value['c_name'] ) ),
+						(float) $value['c_latitude'],
+						(float) $value['c_longitude'],
+						$i,
+						esc_attr( stripslashes( $value['c_address'] ) ),
+						absint( $profile_id ),
+						esc_url( $src ),
+						trim( esc_attr( stripslashes( $value['c_phone'] ) ) ),
+						esc_attr( stripslashes( $value['c_title'] ) ),
+						trim( esc_attr( stripslashes( $value['c_fax'] ) ) ),
+						trim( esc_attr( stripslashes( $value['c_mobile'] ) ) ),
+						trim( esc_url( stripslashes( $value['c_website'] ) ) ),
+						trim( esc_attr( stripslashes( $value['c_email'] ) ) ),
+					);
 			?>
-			sites<?php echo $unique_id; ?>.push(<?php echo $profile_item; ?>);
+			sites<?php echo absint( $unique_id ); ?>.push(<?php echo wp_json_encode( $profile_item ); ?>);
 			<?php
 				}
 				if ( $i < 1 ) {
@@ -452,19 +464,19 @@ class Main {
 			}
 			?>
 
-			function setMarkers<?php echo $unique_id; ?>(map, markers) {
+			function setMarkers<?php echo absint( $unique_id ); ?>(map, markers) {
 				var infotext = '';
 				var bounds = new google.maps.LatLngBounds ();
 				jQuery.each( markers, function ( i, sites ) {
-					var current_object = jQuery("div.people_item<?php echo $unique_id; ?>.people_item_id" + sites[5]);
+					var current_object = jQuery("div.people_item<?php echo absint( $unique_id ); ?>.people_item_id" + sites[5]);
 					var siteLatLng = new google.maps.LatLng(sites[1], sites[2]);
 					bounds.extend (siteLatLng);
 					infotext = '<div class="infowindow"><p class="info_title">'+sites[8]+'</p><div class="info_avatar"><img src="'+sites[6]+'" /></div><div><p class="info_title2">'+sites[0]+'</p>';
 					if (sites[4] != '') infotext += '<p class="info_address">'+sites[4]+'</p>';
 
 					if (sites[12] != '') {
-						infotext += '<p><span class="p_icon_email"><img src="<?php echo $email_icon;?>" style="width:auto;height:auto" /></span> ';
-						infotext += '<a data-form_type="default" data-toggle="modal"  data-from_page_id="<?php echo $post->ID; ?>" data-from_page_title="<?php echo esc_attr( get_the_title( $post->ID ) ); ?>" data-from_page_url="<?php echo esc_url( get_permalink( $post->ID ) ); ?>" href="#contact_people_modal_'+sites[5]+'"><?php echo esc_js( $people_contact_grid_view_icon['grid_view_email_text'] ); ?></a>';
+						infotext += '<p><span class="p_icon_email"><img src="<?php echo esc_url( $email_icon ); ?>" style="width:auto;height:auto" /></span> ';
+						infotext += '<a data-form_type="default" data-toggle="modal"  data-from_page_id="<?php echo absint( $post->ID ); ?>" data-from_page_title="<?php echo esc_attr( get_the_title( $post->ID ) ); ?>" data-from_page_url="<?php echo esc_url( get_permalink( $post->ID ) ); ?>" href="#contact_people_modal_'+sites[5]+'"><?php echo esc_js( $people_contact_grid_view_icon['grid_view_email_text'] ); ?></a>';
 						infotext += '</p>';
 					}
 
@@ -496,7 +508,7 @@ class Main {
 					if (sites[12] != '') {
 						google.maps.event.addListener(marker, "click", function () {
 						var c_id = this.c_id;
-							jQuery( '#contact_people_bt_'+c_id+'_<?php echo $unique_id; ?>' ).trigger('click');
+							jQuery( '#contact_people_bt_'+c_id+'_<?php echo absint( $unique_id ); ?>' ).trigger('click');
 
 							return false;
 						})
@@ -523,15 +535,15 @@ class Main {
 			}
 			<?php } ?>
 
-			var popupWindow<?php echo $unique_id; ?>=null;
+			var popupWindow<?php echo absint( $unique_id ); ?>=null;
 
-			function profile_popup<?php echo $unique_id; ?>(url, target_link ){
+			function profile_popup<?php echo absint( $unique_id ); ?>(url, target_link ){
 				window.open(url, target_link);
 			}
 
-			function profile_parent_disable<?php echo $unique_id; ?>() {
-				if(popupWindow<?php echo $unique_id; ?> && !popupWindow<?php echo $unique_id; ?>.closed)
-				popupWindow<?php echo $unique_id; ?>.focus();
+			function profile_parent_disable<?php echo absint( $unique_id ); ?>() {
+				if(popupWindow<?php echo absint( $unique_id ); ?> && !popupWindow<?php echo absint( $unique_id ); ?>.closed)
+				popupWindow<?php echo absint( $unique_id ); ?>.focus();
 			}
 		</script>
     	<?php
@@ -541,7 +553,7 @@ class Main {
 		$cur_wp_version = preg_replace('/-.*$/', '', $wp_version);
 		?>
         <script type="text/javascript">
-        jQuery(document).on( 'lazyload', '.people_box_content<?php echo $unique_id; ?> .contact-people-image', function(e) {
+        jQuery(document).on( 'lazyload', '.people_box_content<?php echo absint( $unique_id ); ?> .contact-people-image', function(e) {
 			var people_box = jQuery(this).parents('.people_box_content');
 			people_box.masonry();
 		});
@@ -551,11 +563,11 @@ class Main {
 			if(screen_width <= 750 && screen_width >= 481 ){
 				grid_view_col = 2;
 			}
-			jQuery('.people_box_content<?php echo $unique_id; ?>').imagesLoaded(function(){
-				jQuery('.people_box_content<?php echo $unique_id; ?>').masonry({
-					itemSelector: '.people_item<?php echo $unique_id; ?>',
+			jQuery('.people_box_content<?php echo absint( $unique_id ); ?>').imagesLoaded(function(){
+				jQuery('.people_box_content<?php echo absint( $unique_id ); ?>').masonry({
+					itemSelector: '.people_item<?php echo absint( $unique_id ); ?>',
 					<?php if ( version_compare( $cur_wp_version, '3.9', '<' ) ) { ?>
-					columnWidth: jQuery('.people_box_content<?php echo $unique_id; ?>').width()/grid_view_col
+					columnWidth: jQuery('.people_box_content<?php echo absint( $unique_id ); ?>').width()/grid_view_col
 					<?php } else { ?>
 					columnWidth: '.people-grid-sizer'
 					<?php } ?>
@@ -568,11 +580,11 @@ class Main {
 			if(screen_width <= 750 && screen_width >= 481 ){
 				grid_view_col = 2;
 			}
-			jQuery('.people_box_content<?php echo $unique_id; ?>').imagesLoaded(function(){
-				jQuery('.people_box_content<?php echo $unique_id; ?>').masonry({
-					itemSelector: '.people_item<?php echo $unique_id; ?>',
+			jQuery('.people_box_content<?php echo absint( $unique_id ); ?>').imagesLoaded(function(){
+				jQuery('.people_box_content<?php echo absint( $unique_id ); ?>').masonry({
+					itemSelector: '.people_item<?php echo absint( $unique_id ); ?>',
 					<?php if ( version_compare( $cur_wp_version, '3.9', '<' ) ) { ?>
-					columnWidth: jQuery('.people_box_content<?php echo $unique_id; ?>').width()/grid_view_col
+					columnWidth: jQuery('.people_box_content<?php echo absint( $unique_id ); ?>').width()/grid_view_col
 					<?php } else { ?>
 					columnWidth: '.people-grid-sizer'
 					<?php } ?>
@@ -625,8 +637,6 @@ class Main {
 				$img_output = '<img class="contact-people-image wp-image-'.esc_attr( $c_attachment_id ).'" src="'.esc_url( $src ).'" alt="'.esc_attr( $alt ).'" />';
 				if ( function_exists( 'wp_filter_content_tags' ) ) {
 					$img_output = wp_filter_content_tags( $img_output );
-				} elseif ( function_exists( 'wp_make_content_images_responsive' ) ) {
-					$img_output = wp_make_content_images_responsive( $img_output );
 				}
 
 				if ( $people_contact_grid_view_layout['thumb_image_position'] == 'top' && $people_contact_grid_view_layout['item_title_position'] == 'below' ) {
@@ -719,7 +729,7 @@ class Main {
 			Contact_Functions::enqueue_modal_scripts();
 		}
 
-		$unique_id = rand(100,10000);
+		$unique_id = wp_rand(100,10000);
 		$profile_email_page_link = '#';
 
 		$grid_view_col = 0;
@@ -758,8 +768,6 @@ class Main {
 				$img_output = '<img class="contact-people-image wp-image-'.esc_attr( $c_attachment_id ).'" src="'.esc_url( $src ).'" alt="'.esc_attr( $alt ).'" />';
 				if ( function_exists( 'wp_filter_content_tags' ) ) {
 					$img_output = wp_filter_content_tags( $img_output );
-				} elseif ( function_exists( 'wp_make_content_images_responsive' ) ) {
-					$img_output = wp_make_content_images_responsive( $img_output );
 				}
 				if ( $people_contact_grid_view_layout['thumb_image_position'] == 'top' && $people_contact_grid_view_layout['item_title_position'] == 'below' ) {
 					$html .= '<div class="p_content_left">'. wp_kses_post( $img_output ).'</div>';

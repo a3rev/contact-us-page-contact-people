@@ -56,7 +56,7 @@ class Profile
 				  `c_order` int(11) NOT NULL,
 				  PRIMARY KEY  (`id`)
 				) $collate; ";
-			$wpdb->query($sql);
+			$wpdb->query($sql); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- static CREATE TABLE schema; only the table name ($wpdb->prefix) and the $wpdb charset/collation are interpolated
 		}
 	}	
 
@@ -117,22 +117,22 @@ class Profile
 		$query = $wpdb->insert(
 			$table_name,
 			array(
-				'c_title'           => strip_tags( $c_title ),
-				'c_name'            => strip_tags( $c_name ),
-				'c_identitier'      => strip_tags( $c_identitier ),
-				'c_avatar'          => strip_tags( $c_avatar ),
+				'c_title'           => wp_strip_all_tags( $c_title ),
+				'c_name'            => wp_strip_all_tags( $c_name ),
+				'c_identitier'      => wp_strip_all_tags( $c_identitier ),
+				'c_avatar'          => wp_strip_all_tags( $c_avatar ),
 				'c_attachment_id'   => absint( $c_attachment_id ),
-				'c_email'           => strip_tags( $c_email ),
-				'c_phone'           => strip_tags( $c_phone ),
-				'c_fax'             => strip_tags( $c_fax ),
-				'c_mobile'          => strip_tags( $c_mobile ),
-				'c_website'         => strip_tags( $c_website ),
+				'c_email'           => wp_strip_all_tags( $c_email ),
+				'c_phone'           => wp_strip_all_tags( $c_phone ),
+				'c_fax'             => wp_strip_all_tags( $c_fax ),
+				'c_mobile'          => wp_strip_all_tags( $c_mobile ),
+				'c_website'         => wp_strip_all_tags( $c_website ),
 				'c_about'           => $c_about,
 				'show_on_main_page' => absint( $show_on_main_page ),
 				'enable_map_marker' => absint( $enable_map_marker ),
-				'c_address'         => strip_tags( $c_address ),
-				'c_latitude'        => strip_tags( $c_latitude ),
-				'c_longitude'       => strip_tags( $c_longitude ),
+				'c_address'         => wp_strip_all_tags( $c_address ),
+				'c_latitude'        => wp_strip_all_tags( $c_latitude ),
+				'c_longitude'       => wp_strip_all_tags( $c_longitude ),
 				'c_shortcode'       => '',
 				'c_order'           => absint( $c_order ),
 			),
@@ -155,22 +155,22 @@ class Profile
 		$query = $wpdb->update(
 			$table_name,
 			array(
-				'c_title'           => strip_tags( $c_title ),
-				'c_name'            => strip_tags( $c_name ),
-				'c_identitier'      => strip_tags( $c_identitier ),
-				'c_avatar'          => strip_tags( $c_avatar ),
+				'c_title'           => wp_strip_all_tags( $c_title ),
+				'c_name'            => wp_strip_all_tags( $c_name ),
+				'c_identitier'      => wp_strip_all_tags( $c_identitier ),
+				'c_avatar'          => wp_strip_all_tags( $c_avatar ),
 				'c_attachment_id'   => absint( $c_attachment_id ),
-				'c_email'           => strip_tags( $c_email ),
-				'c_phone'           => strip_tags( $c_phone ),
-				'c_fax'             => strip_tags( $c_fax ),
-				'c_mobile'          => strip_tags( $c_mobile ),
-				'c_website'         => strip_tags( $c_website ),
+				'c_email'           => wp_strip_all_tags( $c_email ),
+				'c_phone'           => wp_strip_all_tags( $c_phone ),
+				'c_fax'             => wp_strip_all_tags( $c_fax ),
+				'c_mobile'          => wp_strip_all_tags( $c_mobile ),
+				'c_website'         => wp_strip_all_tags( $c_website ),
 				'c_about'           => $c_about,
 				'show_on_main_page' => absint( $show_on_main_page ),
 				'enable_map_marker' => absint( $enable_map_marker ),
-				'c_address'         => strip_tags( $c_address ),
-				'c_latitude'        => strip_tags( $c_latitude ),
-				'c_longitude'       => strip_tags( $c_longitude ),
+				'c_address'         => wp_strip_all_tags( $c_address ),
+				'c_latitude'        => wp_strip_all_tags( $c_latitude ),
+				'c_longitude'       => wp_strip_all_tags( $c_longitude ),
 				'c_shortcode'       => '',
 			),
 			array( 'id' => absint( $profile_id ) ),
@@ -188,8 +188,8 @@ class Profile
 		$query = $wpdb->update(
 			$table_name,
 			array(
-				'c_latitude'  => strip_tags( $c_latitude ),
-				'c_longitude' => strip_tags( $c_longitude ),
+				'c_latitude'  => wp_strip_all_tags( $c_latitude ),
+				'c_longitude' => wp_strip_all_tags( $c_longitude ),
 			),
 			array( 'id' => absint( $profile_id ) ),
 			array( '%s', '%s' ),
@@ -203,7 +203,7 @@ class Profile
 		global $wpdb;
 		global $people_email_inquiry_global_settings;
 		$table_name = $wpdb->prefix. "cup_cp_profiles";
-		$shortcode = strip_tags( $people_email_inquiry_global_settings['contact_form_type_shortcode'] );
+		$shortcode = wp_strip_all_tags( $people_email_inquiry_global_settings['contact_form_type_shortcode'] );
 		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- $table_name is derived from $wpdb->prefix, not user input
 		$wpdb->query( $wpdb->prepare( "UPDATE {$table_name} SET c_shortcode=%s", $shortcode ) );
 	}

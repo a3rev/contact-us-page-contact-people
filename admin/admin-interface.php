@@ -347,7 +347,7 @@ class Admin_Interface extends Admin_UI
 	/*-----------------------------------------------------------------------------------*/
 	public function get_font_weights() {
 		$font_weights = array (
-			''					=> __( 'Default' ),
+			''					=> __( 'Default', 'contact-us-page-contact-people' ),
 			'300'				=> __( 'Thin', 'contact-us-page-contact-people' ),
 			'300 italic'		=> __( 'Thin/Italic', 'contact-us-page-contact-people' ),
 			'normal'			=> __( 'Normal', 'contact-us-page-contact-people' ),
@@ -1948,7 +1948,7 @@ class Admin_Interface extends Admin_UI
 										$this->esc_description_e( $description );
 									} else {
 								?>
-								<div class="a3rev-ui-google-api-key-description"><?php echo sprintf( __( "Enter your existing Google Fonts API Key below. Don't have a key? Visit <a href='%s' target='_blank'>Google Developer API</a> to create a key" ), 'https://developers.google.com/fonts/docs/developer_api#APIKey' ); ?></div>
+								<div class="a3rev-ui-google-api-key-description"><?php /* translators: %s: Google Developer API URL. */ echo wp_kses_post( sprintf( __( "Enter your existing Google Fonts API Key below. Don't have a key? Visit <a href='%s' target='_blank'>Google Developer API</a> to create a key", 'contact-us-page-contact-people' ), 'https://developers.google.com/fonts/docs/developer_api#APIKey' ) ); ?></div>
 								<?php } ?>
 								<div class="a3rev-ui-google-api-key-inside 
 									<?php
@@ -1967,16 +1967,16 @@ class Admin_Interface extends Admin_UI
 										style="<?php echo esc_attr( $value['css'] ); ?>"
 										value="<?php echo esc_attr( $google_api_key ); ?>"
 										class="a3rev-ui-text a3rev-ui-google-api-key a3rev-ui-<?php echo esc_attr( sanitize_title( $value['type'] ) ); ?> <?php echo esc_attr( $value['class'] ); ?>"
-		                                placeholder="<?php esc_attr_e( 'Google Fonts API Key' ); ?>"
+		                                placeholder="<?php esc_attr_e( 'Google Fonts API Key', 'contact-us-page-contact-people' ); ?>"
 										<?php $this->esc_attribute_array_e( $custom_attributes ); // WPCS: XSS ok. ?>
 										/>
 									<button
 									name="<?php echo esc_attr( $this->google_api_key_option ); ?>_validate_bt"
 									id="<?php echo esc_attr( $this->google_api_key_option ); ?>_validate_bt"
 									type="button"
-									class="a3rev-ui-google-api-key-validate-button a3rev-ui-<?php echo esc_attr( sanitize_title( $value['type'] ) ); ?>-button"><?php esc_html_e( 'Validate' ); ?></button>
-									<p class="a3rev-ui-google-valid-key-message"><?php esc_html_e( 'Your Google API Key is valid and automatic font updates are enabled.' ); ?></p>
-									<p class="a3rev-ui-google-unvalid-key-message"><?php esc_html_e( 'Please enter a valid Google API Key.' ); ?></p>
+									class="a3rev-ui-google-api-key-validate-button a3rev-ui-<?php echo esc_attr( sanitize_title( $value['type'] ) ); ?>-button"><?php esc_html_e( 'Validate', 'contact-us-page-contact-people' ); ?></button>
+									<p class="a3rev-ui-google-valid-key-message"><?php esc_html_e( 'Your Google API Key is valid and automatic font updates are enabled.', 'contact-us-page-contact-people' ); ?></p>
+									<p class="a3rev-ui-google-unvalid-key-message"><?php esc_html_e( 'Please enter a valid Google API Key.', 'contact-us-page-contact-people' ); ?></p>
 								</div>
 							</div>
 						</td>
@@ -2016,7 +2016,7 @@ class Admin_Interface extends Admin_UI
 									$this->esc_description_e( $description ); 
 								} else {
 							?>
-								<div class="a3rev-ui-google-api-key-description" style="margin-bottom:5px;"><?php echo sprintf( __( "Enter your Google Maps API Key and save changes, or go to <a href='%s' target='_blank'>Google Maps API</a> to create a new key. The key must have the Geocoding API, Maps Embed API and Maps JavaScript API as a minimum." ), 'https://developers.google.com/maps/documentation/javascript/get-api-key' ); ?></div>
+								<div class="a3rev-ui-google-api-key-description" style="margin-bottom:5px;"><?php /* translators: %s: Google Maps API URL. */ echo wp_kses_post( sprintf( __( "Enter your Google Maps API Key and save changes, or go to <a href='%s' target='_blank'>Google Maps API</a> to create a new key. The key must have the Geocoding API, Maps Embed API and Maps JavaScript API as a minimum.", 'contact-us-page-contact-people' ), 'https://developers.google.com/maps/documentation/javascript/get-api-key' ) ); ?></div>
 							<?php } ?>
 								<div class="a3rev-ui-google-api-key-inside 
 									<?php
@@ -2035,16 +2035,16 @@ class Admin_Interface extends Admin_UI
 										style="<?php echo esc_attr( $value['css'] ); ?>"
 										value="<?php echo esc_attr( $google_map_api_key ); ?>"
 										class="a3rev-ui-text a3rev-ui-google-api-key a3rev-ui-<?php echo esc_attr( sanitize_title( $value['type'] ) ); ?> <?php echo esc_attr( $value['class'] ); ?>"
-		                                placeholder="<?php esc_attr_e( 'Google Map API Key' ); ?>"
+		                                placeholder="<?php esc_attr_e( 'Google Map API Key', 'contact-us-page-contact-people' ); ?>"
 										<?php $this->esc_attribute_array_e( $custom_attributes ); // WPCS: XSS ok. ?>
 										/>
 									<button
 									name="<?php echo esc_attr( $this->google_map_api_key_option ); ?>_validate_bt"
 									id="<?php echo esc_attr( $this->google_map_api_key_option ); ?>_validate_bt"
 									type="button"
-									class="a3rev-ui-google-api-key-validate-button a3rev-ui-<?php echo esc_attr( sanitize_title( $value['type'] ) ); ?>-button"><?php esc_html_e( 'Validate' ); ?></button>
-									<p class="a3rev-ui-google-valid-key-message"><?php esc_html_e( 'Your Google API Key is valid.' ); ?></p>
-									<p class="a3rev-ui-google-unvalid-key-message"><?php esc_html_e( 'Please enter a valid Google API Key.' ); ?></p>
+									class="a3rev-ui-google-api-key-validate-button a3rev-ui-<?php echo esc_attr( sanitize_title( $value['type'] ) ); ?>-button"><?php esc_html_e( 'Validate', 'contact-us-page-contact-people' ); ?></button>
+									<p class="a3rev-ui-google-valid-key-message"><?php esc_html_e( 'Your Google API Key is valid.', 'contact-us-page-contact-people' ); ?></p>
+									<p class="a3rev-ui-google-unvalid-key-message"><?php esc_html_e( 'Please enter a valid Google API Key.', 'contact-us-page-contact-people' ); ?></p>
 								</div>
 							</div>
 						</td>
@@ -2063,13 +2063,17 @@ class Admin_Interface extends Admin_UI
 						global $a3_dashboard_plugin_requirement;
 
 						if ( ! $a3_dashboard_plugin_requirement->is_installed() ) {
+							// translators: %s: a3rev Dashboard plugin install URL.
 							$version_message = sprintf( __( 'You need to install and activate the <a title="" href="%s" target="_parent">a3rev Dashboard plugin</a> for manage version and get auto upgrade to latest version.', 'contact-us-page-contact-people' ), $a3_dashboard_plugin_requirement->install_url() );
 						} elseif ( ! $a3_dashboard_plugin_requirement->is_activated() ) {
+							// translators: %s: a3rev Dashboard plugin activate URL.
 							$version_message = sprintf( __( 'You need to activate the <a title="" href="%s" target="_parent">a3rev Dashboard plugin</a> for manage version and get auto upgrade to latest version.', 'contact-us-page-contact-people' ), $a3_dashboard_plugin_requirement->activate_url() );
 						} elseif ( function_exists( 'is_a3_club_membership' ) && ! is_a3_club_membership() ) {
+							// translators: %s: a3 Dashboard main page URL.
 							$version_message = sprintf( __( 'You need to go to <a title="" href="%s">a3 Dashboard Main page</a> for login before check for Update. Use your account creds on <a href="https://a3rev.com" target="_parent">a3rev.com</a> to login.', 'contact-us-page-contact-people' ), self_admin_url( 'admin.php?page=a3rev-dashboard' ) );
 						} else {
 							$check_version_class = 'a3rev-ui-latest-version-message';
+							// translators: %s: a3 Dashboard main page URL.
 							$version_message = sprintf( __( 'Go to <a href="%s">a3 Dashboard Main page</a> and hit on <strong>CHECK NOW</strong> button to manual check for Update.', 'contact-us-page-contact-people' ), self_admin_url( 'admin.php?page=a3rev-dashboard' ) );
 						}
 					}
@@ -2724,7 +2728,7 @@ class Admin_Interface extends Admin_UI
 					?><tr valign="top">
 						<th scope="row" class="titledesc"><?php echo wp_kses_post( $tip ); ?><?php echo wp_kses_post( $value['name'] ); ?></th>
 						<td class="forminp">
-							<?php echo str_replace(' id=', " data-placeholder='" . esc_html( $value['placeholder'] ) .  "' style='" . esc_attr( $value['css'] ) . "' class='" . esc_attr( $value['class'] ) . "' id=", wp_dropdown_pages( $args ) ); ?> <?php $this->esc_description_e( $description ); ?>
+							<?php echo str_replace(' id=', " data-placeholder='" . esc_html( $value['placeholder'] ) .  "' style='" . esc_attr( $value['css'] ) . "' class='" . esc_attr( $value['class'] ) . "' id=", wp_dropdown_pages( $args ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core wp_dropdown_pages() markup, the injected attributes are escaped ?> <?php $this->esc_description_e( $description ); ?>
 						</td>
 					</tr><?php
 				break;
@@ -2769,7 +2773,7 @@ class Admin_Interface extends Admin_UI
                                 id="<?php echo esc_attr( $id_attribute ); ?>-line_height"
 								class="a3rev-ui-<?php echo esc_attr( sanitize_title( $value['type'] ) ); ?>-line_height chzn-select <?php if ( is_rtl() ) { echo 'chzn-rtl'; } ?>"
 								>
-									<option value="" selected="selected"><?php esc_html_e( 'Default' ); ?></option>
+									<option value="" selected="selected"><?php esc_html_e( 'Default', 'contact-us-page-contact-people' ); ?></option>
 								<?php
 									for ( $i = 0.6; $i <= 3.1; $i = $i + 0.1 ) {
 										?>
@@ -3467,7 +3471,7 @@ class Admin_Interface extends Admin_UI
 						</th>
 						<td class="forminp forminp-<?php echo esc_attr( sanitize_title( $value['type'] ) ); ?>">
                         	<?php $this->esc_description_e( $description ); ?>
-                        	<?php $this->esc_attribute_name_e( $GLOBALS[$this->plugin_prefix.'uploader']->upload_input( $name_attribute, $id_attribute, $option_value, $attachment_id, $value['default'], $value['name'], $class, esc_attr( $value['css'] ) , '', $strip_methods ) );?>
+                        	<?php echo $GLOBALS[$this->plugin_prefix.'uploader']->upload_input( $name_attribute, $id_attribute, $option_value, $attachment_id, $value['default'], $value['name'], $class, esc_attr( $value['css'] ) , '', $strip_methods ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Uploader::upload_input() escapes every attribute it outputs ?>
 						</td>
 					</tr><?php
 									
@@ -3817,7 +3821,7 @@ class Admin_Interface extends Admin_UI
 			echo '</div>' . "\n\n";
 		}
 
-		echo wptexturize( $settings_html );
+		echo wptexturize( $settings_html ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- form markup buffered by the calling page, each value escaped where it is output
 
 		echo '</div>';
 
@@ -3878,7 +3882,7 @@ class Admin_Interface extends Admin_UI
 	/* Escape for attribute name before echo */
 	/*-----------------------------------------------------------------------------------*/
 	private function esc_attribute_name_e( $attribute_name = '', $forced_escape = false ) {
-		echo $this->esc_attribute_name__( $attribute_name, $forced_escape );
+		echo esc_attr( $this->esc_attribute_name__( $attribute_name, $forced_escape ) );
 	}
 
 	/*-----------------------------------------------------------------------------------*/

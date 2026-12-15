@@ -219,7 +219,7 @@ class Email_Inquiry extends FrameWork\Admin_UI
 				'onoff_options' => array(
 					array(
 						'val' 				=> 1,
-						'text' 				=> '<span style="color: green;"><strong>'.__( 'Ultimate Version', '' ).'</strong></span>. '
+						'text' 				=> '<span style="color: green;"><strong>'.__( 'Ultimate Version', 'contact-us-page-contact-people' ).'</strong></span>. '
 						. __( "Only Contact Form 7 or Gravity Forms shortcode will work here", 'contact-us-page-contact-people' )
 						. '</span>'
 						. '<div style="padding-top: 5px; clear: both; font-size: 13px;">'.__( '<strong>Important!</strong> Profile Email Custom Contact forms created by Contact Form 7 or Gravity Forms shortcode and the ability to add custom forms for individual profiles is an  advanced Feature found in the Pro and Ultimate version.', 'contact-us-page-contact-people' ).'</div>'
@@ -416,6 +416,7 @@ class Email_Inquiry extends FrameWork\Admin_UI
 				'id' 		=> 'people_email_inquiry_information_text',
 				'type' 		=> 'wp_editor',
 				'textarea_rows'		=> 15,
+				// translators: %s: privacy policy page URL.
 				'default'	=> sprintf( __( 'The information you enter here will be sent directly to the recipient. It is not stored on this sites database. Read more in our <a href="%s" target="_blank">Privacy Policy</a>', 'contact-us-page-contact-people' ), $privacy_policy_url ),
 				'separate_option'	=> true,
 				'free_version'	=> true,

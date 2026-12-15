@@ -35,34 +35,34 @@ class Profile_Manager
         <div style="clear:both"></div>
 		<div class="wrap a3rev_manager_panel_container">
         
-        <?php echo $message; ?>
-        <div class="icon32 icon32-a3rev-ui-settings icon32-a3revpeople-contact-settings" id="icon32-a3revpeople-contact-manager"><br></div><h1><?php _e('Profiles', 'contact-us-page-contact-people' ); ?> <a class="add-new-h2" href="<?php echo admin_url('admin.php?page=people-contact', 'relative');?>"><?php _e('Add New', 'contact-us-page-contact-people' ); ?></a></h1>
+        <?php echo wp_kses_post( $message ); ?>
+        <div class="icon32 icon32-a3rev-ui-settings icon32-a3revpeople-contact-settings" id="icon32-a3revpeople-contact-manager"><br></div><h1><?php esc_html_e('Profiles', 'contact-us-page-contact-people' ); ?> <a class="add-new-h2" href="<?php echo esc_url( admin_url('admin.php?page=people-contact', 'relative') );?>"><?php esc_html_e('Add New', 'contact-us-page-contact-people' ); ?></a></h1>
 		<div style="clear:both;height:5px;"></div>
 		<form name="contact_setting" method="post" action="">
 		  <table class="wp-list-table widefat fixed striped sorttable">
 			<thead>
 			  <tr>
 				<th width="30" class="manage-column column-sortable" style="text-align:left;white-space:nowrap"></th>
-				<th width="25" class="manage-column column-number" style="text-align:right;white-space:nowrap"><?php _e('No', 'contact-us-page-contact-people' ); ?></th>
+				<th width="25" class="manage-column column-number" style="text-align:right;white-space:nowrap"><?php esc_html_e('No', 'contact-us-page-contact-people' ); ?></th>
 				<th width="40" class="manage-column column-image">&nbsp;</th>
-				<th class="manage-column column-title" style="text-align:left;white-space:nowrap"><?php _e('Name', 'contact-us-page-contact-people' ); ?></th>
-				<th width="10%" class="manage-column column-id" style="text-align:left;white-space:nowrap"><?php _e('ID', 'contact-us-page-contact-people' ); ?></th>
-				<th width="18%" class="manage-column column-email" style="text-align:left;white-space:nowrap"><?php _e('Email', 'contact-us-page-contact-people' ); ?></th>
-				<th width="8%" class="manage-column column-phone" style="text-align:left;white-space:nowrap"><?php _e('Phone', 'contact-us-page-contact-people' ); ?></th>
-				<th width="15%" style="text-align:left" class="manage-column column-location"><?php _e('Location', 'contact-us-page-contact-people' ); ?></th>
+				<th class="manage-column column-title" style="text-align:left;white-space:nowrap"><?php esc_html_e('Name', 'contact-us-page-contact-people' ); ?></th>
+				<th width="10%" class="manage-column column-id" style="text-align:left;white-space:nowrap"><?php esc_html_e('ID', 'contact-us-page-contact-people' ); ?></th>
+				<th width="18%" class="manage-column column-email" style="text-align:left;white-space:nowrap"><?php esc_html_e('Email', 'contact-us-page-contact-people' ); ?></th>
+				<th width="8%" class="manage-column column-phone" style="text-align:left;white-space:nowrap"><?php esc_html_e('Phone', 'contact-us-page-contact-people' ); ?></th>
+				<th width="15%" style="text-align:left" class="manage-column column-location"><?php esc_html_e('Location', 'contact-us-page-contact-people' ); ?></th>
 				<th width="85" style="text-align:center" class="manage-column column-actions"></th>
 			  </tr>
 			</thead>
 			<tfoot>
 			  <tr>
 				<th class="manage-column column-sortable" style="text-align:left;white-space:nowrap"></th>
-				<th class="manage-column column-number" style="text-align:right;white-space:nowrap"><?php _e('No', 'contact-us-page-contact-people' ); ?></th>
+				<th class="manage-column column-number" style="text-align:right;white-space:nowrap"><?php esc_html_e('No', 'contact-us-page-contact-people' ); ?></th>
 				<th class="manage-column column-image">&nbsp;</th>
-				<th class="manage-column column-title" style="text-align:left;white-space:nowrap"><?php _e('Name', 'contact-us-page-contact-people' ); ?></th>
-				<th class="manage-column column-id" style="text-align:left;white-space:nowrap"><?php _e('ID', 'contact-us-page-contact-people' ); ?></th>
-				<th class="manage-column column-email" style="text-align:left;white-space:nowrap"><?php _e('Email', 'contact-us-page-contact-people' ); ?></th>
-				<th class="manage-column column-phone" style="text-align:left;white-space:nowrap"><?php _e('Phone', 'contact-us-page-contact-people' ); ?></th>
-				<th style="text-align:left" class="manage-column column-location"><?php _e('Location', 'contact-us-page-contact-people' ); ?></th>
+				<th class="manage-column column-title" style="text-align:left;white-space:nowrap"><?php esc_html_e('Name', 'contact-us-page-contact-people' ); ?></th>
+				<th class="manage-column column-id" style="text-align:left;white-space:nowrap"><?php esc_html_e('ID', 'contact-us-page-contact-people' ); ?></th>
+				<th class="manage-column column-email" style="text-align:left;white-space:nowrap"><?php esc_html_e('Email', 'contact-us-page-contact-people' ); ?></th>
+				<th class="manage-column column-phone" style="text-align:left;white-space:nowrap"><?php esc_html_e('Phone', 'contact-us-page-contact-people' ); ?></th>
+				<th style="text-align:left" class="manage-column column-location"><?php esc_html_e('Location', 'contact-us-page-contact-people' ); ?></th>
 				<th style="text-align:center" class="manage-column column-actions"></th>
 			  </tr>
 			</tfoot>
@@ -78,23 +78,23 @@ class Profile_Manager
 						$src = PEOPLE_CONTACT_IMAGE_URL.'/no-avatar.png';
 					}
 					?>
-			  <tr id="recordsArray_<?php echo $value['id']; ?>" class="no-items">
-				<td class="column-sortable" style="cursor:pointer;" valign="middle"><img src="<?php echo PEOPLE_CONTACT_IMAGE_URL; ?>/updown.png" style="cursor:pointer" /></td>
-				<td valign="middle" class="no column-number" style="text-align:right;"><span class="number_item"><?php echo $i;?></span></td>
-				<td valign="middle" class="avatar column-image" align="center"><img src="<?php echo $src; ?>" style="border:1px solid #CCC;padding:2px;background:#FFF;width:32px;" /></td>
-				<td valign="middle" style="text-align:left;" class="name column-title"><?php esc_attr_e( stripslashes( $value['c_name']) );?></td>
-				<td valign="middle" style="text-align:left;" class="name column-id"><?php esc_attr_e( stripslashes( $value['c_identitier']) );?></td>
-				<td valign="middle" class="phone column-email"><?php esc_attr_e( stripslashes( $value['c_email']) );?></td>
-				<td valign="middle" class="phone column-phone"><?php esc_attr_e( stripslashes( $value['c_phone']) );?></td>
-				<td valign="middle" class="address column-location"><?php esc_attr_e( stripslashes( $value['c_address']) );?></td>
-				<td valign="middle" class="column-actions" align="center"><a title="<?php _e('Edit', 'contact-us-page-contact-people' ); ?>" href="<?php echo admin_url('admin.php?page=people-contact&action=edit&id='.$value['id'], 'relative');?>"><?php _e('Edit', 'contact-us-page-contact-people' ); ?></a> | <a title="<?php _e('Delete', 'contact-us-page-contact-people' ); ?>" href="<?php echo wp_nonce_url( admin_url('admin.php?page=people-contact-manager&action=del&id='.$value['id'], 'relative'), 'wp_peopel_contact_delete', 'wp_peopel_contact_nonce' );?>" onclick="if(!confirm('<?php _e('Are you sure delete this profile?', 'contact-us-page-contact-people' ); ?>')){return false;}else{return true;}"><?php _e('Delete', 'contact-us-page-contact-people' ); ?></a></td>
+			  <tr id="recordsArray_<?php echo esc_attr( $value['id'] ); ?>" class="no-items">
+				<td class="column-sortable" style="cursor:pointer;" valign="middle"><img src="<?php echo esc_url( PEOPLE_CONTACT_IMAGE_URL ); ?>/updown.png" style="cursor:pointer" /></td>
+				<td valign="middle" class="no column-number" style="text-align:right;"><span class="number_item"><?php echo esc_html( $i );?></span></td>
+				<td valign="middle" class="avatar column-image" align="center"><img src="<?php echo esc_url( $src ); ?>" style="border:1px solid #CCC;padding:2px;background:#FFF;width:32px;" /></td>
+				<td valign="middle" style="text-align:left;" class="name column-title"><?php echo esc_attr( stripslashes( $value['c_name']) );?></td>
+				<td valign="middle" style="text-align:left;" class="name column-id"><?php echo esc_attr( stripslashes( $value['c_identitier']) );?></td>
+				<td valign="middle" class="phone column-email"><?php echo esc_attr( stripslashes( $value['c_email']) );?></td>
+				<td valign="middle" class="phone column-phone"><?php echo esc_attr( stripslashes( $value['c_phone']) );?></td>
+				<td valign="middle" class="address column-location"><?php echo esc_attr( stripslashes( $value['c_address']) );?></td>
+				<td valign="middle" class="column-actions" align="center"><a title="<?php esc_attr_e('Edit', 'contact-us-page-contact-people' ); ?>" href="<?php echo esc_url( admin_url('admin.php?page=people-contact&action=edit&id='.$value['id'], 'relative') );?>"><?php esc_html_e('Edit', 'contact-us-page-contact-people' ); ?></a> | <a title="<?php esc_attr_e('Delete', 'contact-us-page-contact-people' ); ?>" href="<?php echo esc_url( wp_nonce_url( admin_url('admin.php?page=people-contact-manager&action=del&id='.$value['id'], 'relative'), 'wp_peopel_contact_delete', 'wp_peopel_contact_nonce' ) );?>" onclick="if(!confirm('<?php esc_attr_e('Are you sure delete this profile?', 'contact-us-page-contact-people' ); ?>')){return false;}else{return true;}"><?php esc_html_e('Delete', 'contact-us-page-contact-people' ); ?></a></td>
 			  </tr>
 			  <?php
 				}
 			}else{
 								?>
 			  <tr>
-				<td valign="middle" align="center" colspan="9"><?php _e('No Profile', 'contact-us-page-contact-people' ); ?></td>
+				<td valign="middle" align="center" colspan="9"><?php esc_html_e('No Profile', 'contact-us-page-contact-people' ); ?></td>
 			  </tr>
 			  <?php
 			}
@@ -112,8 +112,8 @@ class Profile_Manager
 							return ui;
 						};
 						$(".sorttable tbody").sortable({ helper: fixHelper, placeholder: "ui-state-highlight", opacity: 0.8, cursor: 'move', update: function() {
-							var order = $(this).sortable("serialize") + '&action=people_update_orders&security=<?php echo $people_update_orders; ?>';
-							$.post("<?php echo admin_url('admin-ajax.php', 'relative'); ?>", order, function(theResponse){
+							var order = $(this).sortable("serialize") + '&action=people_update_orders&security=<?php echo esc_js( $people_update_orders ); ?>';
+							$.post("<?php echo esc_url( admin_url('admin-ajax.php', 'relative') ); ?>", order, function(theResponse){
 								$(".people_table").find(".number_item").each(function(index){
 									$(this).html(index+1);
 								});

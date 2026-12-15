@@ -125,7 +125,6 @@ class AddNew
 		$center_lng     = 133.77513599999997;
 		$latlng_center  = $latlng = $center_lat.','.$center_lng;
 
-		$bt_cancel      = '<input type="button" class="button" onclick="window.location=\'admin.php?page=people-contact-manager\'" value="'.__('Cancel', 'contact-us-page-contact-people' ).'" />';
 
 		$data           = array('c_title' => '', 'c_name' => '', 'c_identitier' => '', 'c_email' => '', 'c_phone' => '', 'c_fax' => '', 'c_mobile' => '', 'c_website' => '', 'c_address' => '', 'c_latitude' => '', 'c_longitude' => '', 'c_shortcode' => '', 'c_avatar' => '', 'c_attachment_id' => 0, 'c_about' => '');
 
@@ -163,8 +162,8 @@ class AddNew
 			border-color: #cc0000 !important;
 		}
 		</style>
-		<?php echo $message; ?>
-        <div class="icon32 icon32-a3rev-ui-settings icon32-a3revpeople-contact-settings" id="icon32-a3revpeople-contact-addnew"><br></div><h1><?php echo $title;?></h1>
+		<?php echo wp_kses_post( $message ); ?>
+        <div class="icon32 icon32-a3rev-ui-settings icon32-a3revpeople-contact-settings" id="icon32-a3revpeople-contact-addnew"><br></div><h1><?php echo esc_html( $title );?></h1>
           <div style="clear:both;"></div>
 		  <div class="contact_manager a3rev_panel_container a3rev_custom_panel_container">
 			<form action="" name="add_conact" id="add_contact" method="post">
@@ -174,23 +173,23 @@ class AddNew
 				<table class="form-table" style="margin-bottom:0;">
 				  <tbody>
 					<tr valign="top">
-					  <th scope="row"><label for="c_title"><?php _e('Title / Position', 'contact-us-page-contact-people' ) ?></label></th>
-					  <td><input type="text" class="regular-text" value="<?php if(isset($data['c_title'])){ esc_attr_e( stripslashes( $data['c_title'] ) ) ;}?>" id="c_title" name="contact_arr[c_title]"></td>
+					  <th scope="row"><label for="c_title"><?php esc_html_e('Title / Position', 'contact-us-page-contact-people' ) ?></label></th>
+					  <td><input type="text" class="regular-text" value="<?php if(isset($data['c_title'])){ echo esc_attr( stripslashes( $data['c_title'] ) ) ;}?>" id="c_title" name="contact_arr[c_title]"></td>
 					</tr>
 					<tr valign="top">
-					  <th scope="row"><label for="c_name"><?php _e('Name', 'contact-us-page-contact-people' ) ?></label></th>
-					  <td><input type="text" class="regular-text" value="<?php if(isset($data['c_name'])){ esc_attr_e( stripslashes( $data['c_name']));}?>" id="c_name" name="contact_arr[c_name]"></td>
+					  <th scope="row"><label for="c_name"><?php esc_html_e('Name', 'contact-us-page-contact-people' ) ?></label></th>
+					  <td><input type="text" class="regular-text" value="<?php if(isset($data['c_name'])){ echo esc_attr( stripslashes( $data['c_name']));}?>" id="c_name" name="contact_arr[c_name]"></td>
 					</tr>
 					<tr valign="top">
-					  <th scope="row"><label for="c_identitier"><?php _e('ID', 'contact-us-page-contact-people' ) ?></label></th>
-					  <td><input type="text" maxlength="30" class="regular-text" value="<?php if(isset($data['c_identitier'])){ esc_attr_e( stripslashes( $data['c_identitier']));}?>" id="c_identitier" name="contact_arr[c_identitier]">
-					  	<div style="font-size: 13px; font-style: italic;"><?php echo __( 'For Admin identifier, when Profile has multiple Contact cards that have different contact forms. Not shown on front end. Limited to 30 Characters.', 'contact-us-page-contact-people' ); ?></div>
+					  <th scope="row"><label for="c_identitier"><?php esc_html_e('ID', 'contact-us-page-contact-people' ) ?></label></th>
+					  <td><input type="text" maxlength="30" class="regular-text" value="<?php if(isset($data['c_identitier'])){ echo esc_attr( stripslashes( $data['c_identitier']));}?>" id="c_identitier" name="contact_arr[c_identitier]">
+					  	<div style="font-size: 13px; font-style: italic;"><?php echo esc_html__( 'For Admin identifier, when Profile has multiple Contact cards that have different contact forms. Not shown on front end. Limited to 30 Characters.', 'contact-us-page-contact-people' ); ?></div>
 					  </td>
 					</tr>
 					<tr valign="top">
-					  <th scope="row"><label for="c_avatar"><?php _e('Profile Image', 'contact-us-page-contact-people' ) ?></label></th>
+					  <th scope="row"><label for="c_avatar"><?php esc_html_e('Profile Image', 'contact-us-page-contact-people' ) ?></label></th>
 					  <td class="profileavatar">
-	                  <?php echo $GLOBALS[PEOPLE_CONTACT_PREFIX.'uploader']->upload_input( 'c_avatar', 'c_avatar', $data['c_avatar'], $data['c_attachment_id'], '', __('Profile Image', 'contact-us-page-contact-people' ), '', 'width:100%;', '<div class="description">'.__("Image format .jpg, .png", 'contact-us-page-contact-people' ).'</div>' ); ?>
+	                  <?php echo $GLOBALS[PEOPLE_CONTACT_PREFIX.'uploader']->upload_input( 'c_avatar', 'c_avatar', $data['c_avatar'], $data['c_attachment_id'], '', __('Profile Image', 'contact-us-page-contact-people' ), '', 'width:100%;', '<div class="description">'.__("Image format .jpg, .png", 'contact-us-page-contact-people' ).'</div>' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Uploader::upload_input() escapes every attribute it outputs ?>
 	                  </td>
 					</tr>
 	        	  </tbody>
@@ -210,28 +209,28 @@ class AddNew
 				<table class="form-table" style="margin-bottom:0;" width="100%">
 				  <tbody>
 					<tr valign="top">
-					  <th scope="row"><label for="c_email"><?php _e('Email', 'contact-us-page-contact-people' ) ?></label></th>
-					  <td><input type="text" class="regular-text" value="<?php if(isset($data['c_email'])){esc_attr_e( stripslashes( $data['c_email'] ));}?>" id="c_email" name="contact_arr[c_email]"></td>
+					  <th scope="row"><label for="c_email"><?php esc_html_e('Email', 'contact-us-page-contact-people' ) ?></label></th>
+					  <td><input type="text" class="regular-text" value="<?php if(isset($data['c_email'])){echo esc_attr( stripslashes( $data['c_email'] ));}?>" id="c_email" name="contact_arr[c_email]"></td>
 					</tr>
 					<tr valign="top">
-					  <th scope="row"><label for="c_phone"><?php _e('Phone', 'contact-us-page-contact-people' ) ?></label></th>
-					  <td><input type="text" class="regular-text" value="<?php if(isset($data['c_phone'])){esc_attr_e( stripslashes( $data['c_phone'] ) );}?>" id="c_phone" name="contact_arr[c_phone]"></td>
+					  <th scope="row"><label for="c_phone"><?php esc_html_e('Phone', 'contact-us-page-contact-people' ) ?></label></th>
+					  <td><input type="text" class="regular-text" value="<?php if(isset($data['c_phone'])){echo esc_attr( stripslashes( $data['c_phone'] ) );}?>" id="c_phone" name="contact_arr[c_phone]"></td>
 					</tr>
 					<tr valign="top">
-					  <th scope="row"><label for="c_fax"><?php _e('Fax', 'contact-us-page-contact-people' ) ?></label></th>
-					  <td><input type="text" class="regular-text" value="<?php if(isset($data['c_fax'])){esc_attr_e( stripslashes( $data['c_fax'] ));}?>" id="c_fax" name="contact_arr[c_fax]"></td>
+					  <th scope="row"><label for="c_fax"><?php esc_html_e('Fax', 'contact-us-page-contact-people' ) ?></label></th>
+					  <td><input type="text" class="regular-text" value="<?php if(isset($data['c_fax'])){echo esc_attr( stripslashes( $data['c_fax'] ));}?>" id="c_fax" name="contact_arr[c_fax]"></td>
 					</tr>
 					<tr valign="top">
-					  <th scope="row"><label for="c_mobile"><?php _e('Mobile', 'contact-us-page-contact-people' ) ?></label></th>
-					  <td><input type="text" class="regular-text" value="<?php if(isset($data['c_mobile'])){esc_attr_e( stripslashes( $data['c_mobile'] ));}?>" id="c_mobile" name="contact_arr[c_mobile]"></td>
+					  <th scope="row"><label for="c_mobile"><?php esc_html_e('Mobile', 'contact-us-page-contact-people' ) ?></label></th>
+					  <td><input type="text" class="regular-text" value="<?php if(isset($data['c_mobile'])){echo esc_attr( stripslashes( $data['c_mobile'] ));}?>" id="c_mobile" name="contact_arr[c_mobile]"></td>
 					</tr>
 	                <tr valign="top">
-					  <th scope="row"><label for="c_website"><?php _e('Website', 'contact-us-page-contact-people' ) ?></label></th>
+					  <th scope="row"><label for="c_website"><?php esc_html_e('Website', 'contact-us-page-contact-people' ) ?></label></th>
 					  <td><input type="text" class="regular-text" value="<?php if( isset( $data['c_website']) && trim($data['c_website']) != '' ) { echo esc_url( stripslashes( $data['c_website'] ) ); } else { echo 'http://'; } ?>" id="c_website" name="contact_arr[c_website]" onfocus="if (this.value == 'http://') {this.value = '';}" onblur="if (this.value == '') {this.value = 'http://';}" /></td>
 					</tr>
 	                <tr valign="top">
 					  <td class="forminp" colspan="2" style="padding-left:0;">
-					   <div class="row_mod" ><label for="c_website"><?php _e('About', 'contact-us-page-contact-people' ) ?></label></div>
+					   <div class="row_mod" ><label for="c_website"><?php esc_html_e('About', 'contact-us-page-contact-people' ) ?></label></div>
 	                  	<?php wp_editor(stripslashes( $data['c_about'] ), 'c_about', array('textarea_name' => 'contact_arr[c_about]', 'wpautop' => true, 'textarea_rows' => 8 ) ); ?>
 	                  </td>
 					</tr>
@@ -251,7 +250,7 @@ class AddNew
 				<table class="form-table" style="margin-bottom:0;">
 				  <tbody>
 					<tr valign="top">
-					  <th scope="row"><label for="show_on_main_page"><?php _e('Contact Page Display', 'contact-us-page-contact-people' ) ?></label></th>
+					  <th scope="row"><label for="show_on_main_page"><?php esc_html_e('Contact Page Display', 'contact-us-page-contact-people' ) ?></label></th>
 					  <td>
 					  	<?php
 					  		if ( ! isset( $data['show_on_main_page'] ) ) {
@@ -262,8 +261,8 @@ class AddNew
 					  		id="show_on_main_page"
 							name="contact_arr[show_on_main_page]"
 							class="a3rev-ui-onoff_checkbox show_on_main_page"
-	                        checked_label="<?php _e( 'ON', 'contact-us-page-contact-people' ); ?>"
-	                        unchecked_label="<?php _e( 'OFF', 'contact-us-page-contact-people' ); ?>"
+	                        checked_label="<?php esc_attr_e( 'ON', 'contact-us-page-contact-people' ); ?>"
+	                        unchecked_label="<?php esc_attr_e( 'OFF', 'contact-us-page-contact-people' ); ?>"
 	                        type="checkbox"
 							value="1"
 							<?php checked( 1, $data['show_on_main_page'], true ); ?>
@@ -276,7 +275,7 @@ class AddNew
 					<table class="form-table" style="margin-bottom:0;">
 					  <tbody>
 						<tr valign="top">
-						  <th scope="row"><label for="enable_map_marker"><?php _e('Show on Contact Page map', 'contact-us-page-contact-people' ) ?></label></th>
+						  <th scope="row"><label for="enable_map_marker"><?php esc_html_e('Show on Contact Page map', 'contact-us-page-contact-people' ) ?></label></th>
 						  <td>
 						  	<?php
 						  		if ( ! isset( $data['enable_map_marker'] ) ) {
@@ -287,13 +286,13 @@ class AddNew
 						  		id="enable_map_marker"
 								name="contact_arr[enable_map_marker]"
 								class="a3rev-ui-onoff_checkbox enable_map_marker"
-		                        checked_label="<?php _e( 'ON', 'contact-us-page-contact-people' ); ?>"
-		                        unchecked_label="<?php _e( 'OFF', 'contact-us-page-contact-people' ); ?>"
+		                        checked_label="<?php esc_attr_e( 'ON', 'contact-us-page-contact-people' ); ?>"
+		                        unchecked_label="<?php esc_attr_e( 'OFF', 'contact-us-page-contact-people' ); ?>"
 		                        type="checkbox"
 								value="1"
 								<?php checked( 1, $data['enable_map_marker'], true ); ?>
 								/>
-								<span class="description"><?php echo __( 'ON to show this Profile on the Contact Page map', 'contact-us-page-contact-people' ); ?></span>
+								<span class="description"><?php echo esc_html__( 'ON to show this Profile on the Contact Page map', 'contact-us-page-contact-people' ); ?></span>
 						  </td>
 						</tr>
 					  </tbody>
@@ -313,7 +312,7 @@ class AddNew
 					<?php ob_start(); ?>
 		            <table class="form-table" style="margin-bottom:0;">
 		            <tr valign="top">
-						  <th scope="row"><label for="c_shortcode"><?php _e('Enter Form Shortcode', 'contact-us-page-contact-people' ) ?></label></th>
+						  <th scope="row"><label for="c_shortcode"><?php esc_html_e('Enter Form Shortcode', 'contact-us-page-contact-people' ) ?></label></th>
 						  <td>
 		                  <input type="text" class="regular-text" value="" id="c_shortcode" name="contact_arr[c_shortcode]"></td>
 						</tr>
@@ -323,6 +322,7 @@ class AddNew
 			        $settings_html = ob_get_clean();
 			        $GLOBALS[PEOPLE_CONTACT_PREFIX.'admin_interface']->panel_box( $settings_html, array(
 			        	'name' 		=> __( 'Contact Form by Shortcode', 'contact-us-page-contact-people' ),
+			        	// translators: %s: Email Inquiry settings page URL.
 			        	'desc'		=> sprintf( __( 'Add a unique Contact Form for this profile. Supports Contact Form 7 or Gravity Forms plugin shortcodes. Feature must be switched <a href="%s" target="_blank">ON here</a> + Contact Form Type > Create Form by Shortcode switch.', 'contact-us-page-contact-people' ), admin_url( 'admin.php?page=people-contact-settings&tab=email-inquiry' ) ),
 			        	'class'		=> 'pro_feature_fields',
 			        	'id'		=> 'a3_people_contact_form_shortcode_box',
@@ -343,18 +343,18 @@ class AddNew
 		                    	<input
 										name="categories_assign[]"
 										class="a3rev-ui-onoff_checkbox"
-		                                checked_label="<?php _e( 'ON', 'contact-us-page-contact-people' ); ?>"
-		                                unchecked_label="<?php _e( 'OFF', 'contact-us-page-contact-people' ); ?>"
+		                                checked_label="<?php esc_attr_e( 'ON', 'contact-us-page-contact-people' ); ?>"
+		                                unchecked_label="<?php esc_attr_e( 'OFF', 'contact-us-page-contact-people' ); ?>"
 		                                type="checkbox"
-										value="<?php echo $category_data['id']; ?>"
+										value="<?php echo esc_attr( $category_data['id'] ); ?>"
 										/>
-		                    	<?php esc_attr_e( stripslashes( $category_data['category_name'] ) ); ?>
+		                    	<?php echo esc_attr( stripslashes( $category_data['category_name'] ) ); ?>
 		                	</div>
 		                    <div style="clear:both"></div>
 		                <?php
 							}
 						} else {
-							_e('No Groups', 'contact-us-page-contact-people' );
+							esc_html_e('No Groups', 'contact-us-page-contact-people' );
 						}
 					  ?>
               		</div>
@@ -376,21 +376,21 @@ class AddNew
 				<table class="form-table" style="margin-bottom:0;">
 				  <tbody>
 					<tr valign="top">
-					  <th scope="row"><label for="c_address"><?php _e('Address', 'contact-us-page-contact-people' ) ?></label></th>
-					  <td><input type="text" class="regular-text <?php echo $address_error_class; ?>" value="<?php if(isset($data['c_address'])){esc_attr_e( stripslashes( $data['c_address']));}?>" id="c_address" name="contact_arr[c_address]"></td>
+					  <th scope="row"><label for="c_address"><?php esc_html_e('Address', 'contact-us-page-contact-people' ) ?></label></th>
+					  <td><input type="text" class="regular-text <?php echo esc_attr( $address_error_class ); ?>" value="<?php if(isset($data['c_address'])){echo esc_attr( stripslashes( $data['c_address']));}?>" id="c_address" name="contact_arr[c_address]"></td>
 					</tr>
 					<tr valign="top">
-					  <th scope="row"><label for="c_latitude"><?php _e('Latitude', 'contact-us-page-contact-people' ) ?></label></th>
-					  <td><input type="text" readonly="readonly" class="regular-text" value="<?php if(isset($data['c_latitude'])){echo $data['c_latitude'];}?>" id="c_latitude" name="contact_arr[c_latitude]"></td>
+					  <th scope="row"><label for="c_latitude"><?php esc_html_e('Latitude', 'contact-us-page-contact-people' ) ?></label></th>
+					  <td><input type="text" readonly="readonly" class="regular-text" value="<?php if(isset($data['c_latitude'])){echo esc_attr( $data['c_latitude'] );}?>" id="c_latitude" name="contact_arr[c_latitude]"></td>
 					</tr>
 					<tr valign="top">
-					  <th scope="row"><label for="c_longitude"><?php _e('Longitude', 'contact-us-page-contact-people' ) ?></label></th>
-					  <td><input type="text" readonly="readonly" class="regular-text" value="<?php if(isset($data['c_longitude'])){echo $data['c_longitude'];}?>" id="c_longitude" name="contact_arr[c_longitude]"></td>
+					  <th scope="row"><label for="c_longitude"><?php esc_html_e('Longitude', 'contact-us-page-contact-people' ) ?></label></th>
+					  <td><input type="text" readonly="readonly" class="regular-text" value="<?php if(isset($data['c_longitude'])){echo esc_attr( $data['c_longitude'] );}?>" id="c_longitude" name="contact_arr[c_longitude]"></td>
 					</tr>
 					<tr>
 						<th></th>
 						<td>
-							<div style="font-size: 13px;"><?php echo __( '* <strong>Tip</strong> - drag and drop the map marker to the required location', 'contact-us-page-contact-people' ); ?></div>
+							<div style="font-size: 13px;"><?php echo wp_kses_post( __( '* <strong>Tip</strong> - drag and drop the map marker to the required location', 'contact-us-page-contact-people' ) ); ?></div>
 							<div class="maps_content" style="padding:10px 0px;">
 					    		<div id="map_canvas"></div>
 		              		</div>
@@ -434,13 +434,13 @@ class AddNew
 
 			function initialize(){
 			//MAP
-			  var latlng = new google.maps.LatLng(<?php echo $latlng;?>);
-			  var latlng_center = new google.maps.LatLng(<?php echo $latlng_center;?>);
+			  var latlng = new google.maps.LatLng(<?php echo esc_js( $latlng ); ?>);
+			  var latlng_center = new google.maps.LatLng(<?php echo esc_js( $latlng_center ); ?>);
 			  var options = {
-				zoom: <?php echo $zoom_level;?>,
+				zoom: <?php echo absint( $zoom_level ); ?>,
 				center: latlng_center,
 
-				mapTypeId: google.maps.MapTypeId.<?php echo $map_type;?>
+				mapTypeId: google.maps.MapTypeId.<?php echo esc_js( $map_type ); ?>
 			  };
 
 			  map = new google.maps.Map(document.getElementById("map_canvas"), options);
@@ -466,7 +466,7 @@ class AddNew
 					if ( current_lat != '' && current_lng != '' ) {
 						var current_center = new google.maps.LatLng(current_lat, current_lng);
 					} else {
-						var current_center = new google.maps.LatLng(<?php echo $latlng_center;?>);
+						var current_center = new google.maps.LatLng(<?php echo esc_js( $latlng_center ); ?>);
 					}
 					google.maps.event.trigger(map, "resize"); //this fix the problem with not completely map
 					map.setCenter(current_center);
@@ -543,8 +543,8 @@ class AddNew
 			<div style="clear:both"></div>
 			<p class="submit" style="margin-bottom:0;padding-bottom:0;">
 						<?php wp_nonce_field( 'wp_peopel_contact_addnew' ); ?>
-            <input type="hidden" value="<?php echo $bt_type;?>" name="<?php echo $bt_type;?>" />
-            <input type="submit" value="<?php echo $bt_value;?>" class="button button-primary" id="add_edit_buttom" name="add_edit_buttom"> <?php echo $bt_cancel;?></p>
+            <input type="hidden" value="<?php echo esc_attr( $bt_type );?>" name="<?php echo esc_attr( $bt_type );?>" />
+            <input type="submit" value="<?php echo esc_attr( $bt_value ); ?>" class="button button-primary" id="add_edit_buttom" name="add_edit_buttom"> <input type="button" class="button" onclick="window.location='admin.php?page=people-contact-manager'" value="<?php esc_attr_e( 'Cancel', 'contact-us-page-contact-people' ); ?>" /></p>
 			</form>
 		  </div>
 		  <div style="clear:both"></div>

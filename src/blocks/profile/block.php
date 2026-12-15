@@ -164,7 +164,7 @@ class Profile {
 		}
 
 		ob_start();
-		echo $people_contact->create_people_contact( $contactID, $style, $alignWrap );
+		echo $people_contact->create_people_contact( $contactID, $style, $alignWrap ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- People_Contact::create_people_contact() escapes every value it outputs
 		$output = ob_get_clean();
 
 		return $output;

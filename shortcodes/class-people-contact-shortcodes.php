@@ -39,7 +39,7 @@ class Shortcode{
 		$is_post_edit_page = in_array(basename($_SERVER['PHP_SELF']), array('post.php', 'page.php', 'page-new.php', 'post-new.php'));
         if(!$is_post_edit_page)
             return;
-		echo '<a href="#TB_inline?width=640&height=580&inlineId=people-contact-wrap" class="thickbox button contact_add_shortcode" title="' . __( 'Insert shortcode', 'contact-us-page-contact-people' ) . '"><span class="contact_add_shortcode_icon"></span>'.__('Contact', 'contact-us-page-contact-people' ).'</a>';
+		echo '<a href="#TB_inline?width=640&height=580&inlineId=people-contact-wrap" class="thickbox button contact_add_shortcode" title="' . esc_attr__( 'Insert shortcode', 'contact-us-page-contact-people' ) . '"><span class="contact_add_shortcode_icon"></span>'.esc_html__('Contact', 'contact-us-page-contact-people' ).'</a>';
 		?>
         <style type="text/css">
 		#TB_ajaxContent{width:auto !important;}
@@ -80,12 +80,12 @@ class Shortcode{
 		$all_categories = array ( array('id' => 1, 'category_name' => __('Profile Group', 'contact-us-page-contact-people' ) ) );
 		?>
 		<div id="people-contact-wrap" style="display:none">
-        	<fieldset style="border:1px solid #DFDFDF; padding:0 20px; background: #FFF; margin-top:15px;"><legend style="font-weight:bold; font-size:14px;"><?php _e('Insert Single Profile', 'contact-us-page-contact-people' ); ?></legend>
+        	<fieldset style="border:1px solid #DFDFDF; padding:0 20px; background: #FFF; margin-top:15px;"><legend style="font-weight:bold; font-size:14px;"><?php esc_html_e('Insert Single Profile', 'contact-us-page-contact-people' ); ?></legend>
             <div id="people-contact-content" class="people-contact-content people-contact-shortcode-container" style="text-align:left;">
-                <p><label for="people_contact_item"><?php _e('Select Profile', 'contact-us-page-contact-people' ); ?>:</label>
+                <p><label for="people_contact_item"><?php esc_html_e('Select Profile', 'contact-us-page-contact-people' ); ?>:</label>
                     <select style="width:300px" id="people_contact_item" name="people_contact_item">
                     <?php
-                        echo '<option value="">'.__('Please select...', 'contact-us-page-contact-people' ).'</option>';
+                        echo '<option value="">'.esc_html__('Please select...', 'contact-us-page-contact-people' ).'</option>';
                         if( is_array($contacts) && count($contacts) > 0 ){
                             foreach ($contacts as $key=>$value) {
                                 $profile_name =  trim( esc_attr( stripslashes($value['c_name']) ) );
@@ -100,64 +100,64 @@ class Shortcode{
 									$c_identitier = ' - ' . $c_identitier;
 								}
 
-                                echo '<option value="'.$value['id'].'">'.$profile_name . $c_identitier .'</option>';
+                                echo '<option value="'.esc_attr( $value['id'] ).'">'.esc_html( $profile_name . $c_identitier ) .'</option>';
                             }
                         }
                     ?>
-                    </select> <img class="people_contact_item_loader" style="display:none;" src="<?php echo PEOPLE_CONTACT_IMAGE_URL; ?>/ajax-loader.gif" border=0 />
+                    </select> <img class="people_contact_item_loader" style="display:none;" src="<?php echo esc_url( PEOPLE_CONTACT_IMAGE_URL ); ?>/ajax-loader.gif" border=0 />
                 </p>
 
-                <p><label for="people_contact_align"><?php _e('Card Alignment', 'contact-us-page-contact-people' ); ?>:</label> <select style="width:120px" id="people_contact_align" name="people_contact_align"><option value="none" selected="selected"><?php _e('None', 'contact-us-page-contact-people' ); ?></option><option value="left-wrap"><?php _e('Left - wrap', 'contact-us-page-contact-people' ); ?></option><option value="left"><?php _e('Left - no wrap', 'contact-us-page-contact-people' ); ?></option><option value="center"><?php _e('Center', 'contact-us-page-contact-people' ); ?></option><option value="right-wrap"><?php _e('Right - wrap', 'contact-us-page-contact-people' ); ?></option><option value="right"><?php _e('Right - no wrap', 'contact-us-page-contact-people' ); ?></option></select> <span class="description"><?php _e('Wrap is text wrap like images', 'contact-us-page-contact-people' ); ?></span></p>
-				<p><label for="people_contact_item_width"><?php _e('Card Width', 'contact-us-page-contact-people' ); ?>:</label> <input style="width:50px;" size="10" id="people_contact_item_width" name="people_contact_item_width" type="text" value="300" />px</p>
-				<p><label for=""><strong><?php _e('Card External Padding', 'contact-us-page-contact-people' ); ?></strong>:</label><br />
-                        <label for="people_contact_padding_top" style="width:auto; float:none"><?php _e('Above', 'contact-us-page-contact-people' ); ?>:</label><input style="width:50px;" size="10" id="people_contact_padding_top" name="people_contact_padding_top" type="text" value="10" />px &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                        <label for="people_contact_padding_bottom" style="width:auto; float:none"><?php _e('Below', 'contact-us-page-contact-people' ); ?>:</label> <input style="width:50px;" size="10" id="people_contact_padding_bottom" name="people_contact_padding_bottom" type="text" value="10" />px &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                        <label for="people_contact_padding_left" style="width:auto; float:none"><?php _e('Left', 'contact-us-page-contact-people' ); ?>:</label> <input style="width:50px;" size="10" id="people_contact_padding_left" name="people_contact_padding_left" type="text" value="0" />px &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                        <label for="people_contact_padding_right" style="width:auto; float:none"><?php _e('Right', 'contact-us-page-contact-people' ); ?>:</label> <input style="width:50px;" size="10" id="people_contact_padding_right" name="people_contact_padding_right" type="text" value="0" />px
+                <p><label for="people_contact_align"><?php esc_html_e('Card Alignment', 'contact-us-page-contact-people' ); ?>:</label> <select style="width:120px" id="people_contact_align" name="people_contact_align"><option value="none" selected="selected"><?php esc_html_e('None', 'contact-us-page-contact-people' ); ?></option><option value="left-wrap"><?php esc_html_e('Left - wrap', 'contact-us-page-contact-people' ); ?></option><option value="left"><?php esc_html_e('Left - no wrap', 'contact-us-page-contact-people' ); ?></option><option value="center"><?php esc_html_e('Center', 'contact-us-page-contact-people' ); ?></option><option value="right-wrap"><?php esc_html_e('Right - wrap', 'contact-us-page-contact-people' ); ?></option><option value="right"><?php esc_html_e('Right - no wrap', 'contact-us-page-contact-people' ); ?></option></select> <span class="description"><?php esc_html_e('Wrap is text wrap like images', 'contact-us-page-contact-people' ); ?></span></p>
+				<p><label for="people_contact_item_width"><?php esc_html_e('Card Width', 'contact-us-page-contact-people' ); ?>:</label> <input style="width:50px;" size="10" id="people_contact_item_width" name="people_contact_item_width" type="text" value="300" />px</p>
+				<p><label for=""><strong><?php esc_html_e('Card External Padding', 'contact-us-page-contact-people' ); ?></strong>:</label><br />
+                        <label for="people_contact_padding_top" style="width:auto; float:none"><?php esc_html_e('Above', 'contact-us-page-contact-people' ); ?>:</label><input style="width:50px;" size="10" id="people_contact_padding_top" name="people_contact_padding_top" type="text" value="10" />px &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                        <label for="people_contact_padding_bottom" style="width:auto; float:none"><?php esc_html_e('Below', 'contact-us-page-contact-people' ); ?>:</label> <input style="width:50px;" size="10" id="people_contact_padding_bottom" name="people_contact_padding_bottom" type="text" value="10" />px &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                        <label for="people_contact_padding_left" style="width:auto; float:none"><?php esc_html_e('Left', 'contact-us-page-contact-people' ); ?>:</label> <input style="width:50px;" size="10" id="people_contact_padding_left" name="people_contact_padding_left" type="text" value="0" />px &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                        <label for="people_contact_padding_right" style="width:auto; float:none"><?php esc_html_e('Right', 'contact-us-page-contact-people' ); ?>:</label> <input style="width:50px;" size="10" id="people_contact_padding_right" name="people_contact_padding_right" type="text" value="0" />px
                 </p>
 			</div>
             <div style="clear:both;height:0px"></div>
-            <p><input type="button" class="button button-primary" value="<?php _e('Insert Shortcode', 'contact-us-page-contact-people' ); ?>" onclick="people_contact_add_shortcode();"/>
-            <input type="button" class="button" onclick="tb_remove(); return false;" value="<?php _e('Cancel', 'contact-us-page-contact-people' ); ?>" />
+            <p><input type="button" class="button button-primary" value="<?php esc_attr_e('Insert Shortcode', 'contact-us-page-contact-people' ); ?>" onclick="people_contact_add_shortcode();"/>
+            <input type="button" class="button" onclick="tb_remove(); return false;" value="<?php esc_attr_e('Cancel', 'contact-us-page-contact-people' ); ?>" />
 			</p>
             </fieldset>
 
-            <div id="a3_plugin_shortcode_upgrade_area"><div class="a3-people-contact-logo-extensions"></div><?php echo Contact_Functions::extension_shortcode(); ?>
-            <fieldset style="border:1px solid #DFDFDF; padding:0 20px; background: #FFF; margin:10px;"><legend style="font-weight:bold; font-size:14px;"><?php _e('Insert Group', 'contact-us-page-contact-people' ); ?></legend>
+            <div id="a3_plugin_shortcode_upgrade_area"><div class="a3-people-contact-logo-extensions"></div><?php echo wp_kses_post( Contact_Functions::extension_shortcode() ); ?>
+            <fieldset style="border:1px solid #DFDFDF; padding:0 20px; background: #FFF; margin:10px;"><legend style="font-weight:bold; font-size:14px;"><?php esc_html_e('Insert Group', 'contact-us-page-contact-people' ); ?></legend>
             <div id="people-category-content" class="people-category-content people-contact-shortcode-container" style="text-align:left;">
-                <p><label for="profile_category_id"><?php _e('Select Group', 'contact-us-page-contact-people' ); ?>:</label>
+                <p><label for="profile_category_id"><?php esc_html_e('Select Group', 'contact-us-page-contact-people' ); ?>:</label>
                     <select style="width:250px" id="profile_category_id" name="profile_category_id">
                     <?php
-                        echo '<option value="">'.__('Please select...', 'contact-us-page-contact-people' ).'</option>';
+                        echo '<option value="">'.esc_html__('Please select...', 'contact-us-page-contact-people' ).'</option>';
                         if( is_array($all_categories) && count($all_categories) > 0 ){
                             foreach ($all_categories as $category_data) {
-                                echo '<option value="'.$category_data['id'].'">'. trim( esc_attr( stripslashes( $category_data['category_name'] ) ) ).'</option>';
+                                echo '<option value="'.esc_attr( $category_data['id'] ).'">'. esc_html( trim( stripslashes( $category_data['category_name'] ) ) ).'</option>';
                             }
                         }
                     ?>
                     </select>
                 </p>
 
-                <p><label for="profile_category_column"><?php _e('Profile Cards / Row', 'contact-us-page-contact-people' ); ?>:</label>
+                <p><label for="profile_category_column"><?php esc_html_e('Profile Cards / Row', 'contact-us-page-contact-people' ); ?>:</label>
                 	<select style="width:120px" id="profile_category_column" name="profile_category_column">
                     <?php
-					echo '<option value="">'.__('Please select...', 'contact-us-page-contact-people' ).'</option>';
-						echo '<option value="1">1 ' .__('Card', 'contact-us-page-contact-people' ) .' </option>';
+					echo '<option value="">'.esc_html__('Please select...', 'contact-us-page-contact-people' ).'</option>';
+						echo '<option value="1">1 ' .esc_html__('Card', 'contact-us-page-contact-people' ) .' </option>';
 					for ( $column = 2; $column <= 5; $column++ ) {
-						echo '<option value="'.$column.'">'. $column. ' ' .__('Cards', 'contact-us-page-contact-people' ) .' </option>';
+						echo '<option value="'.absint( $column ).'">'. absint( $column ). ' ' .esc_html__('Cards', 'contact-us-page-contact-people' ) .' </option>';
 					}
                     ?>
-                    </select> <span class="description"><?php _e('Empty to use global settings.', 'contact-us-page-contact-people' ); ?></span>
+                    </select> <span class="description"><?php esc_html_e('Empty to use global settings.', 'contact-us-page-contact-people' ); ?></span>
 				</p>
-                <p><label for="enable_google_map"><?php _e('Google Map', 'contact-us-page-contact-people' ); ?>:</label> <input disabled="disabled" type="checkbox" id="enable_google_map" name="enable_google_map" value="1" <?php if ( $people_contact_location_map_settings['hide_maps_frontend'] != 1 ) echo 'checked="checked"'; ?> /> <span><?php _e('Check to enable google location map for this group.', 'contact-us-page-contact-people' ); ?></span>
+                <p><label for="enable_google_map"><?php esc_html_e('Google Map', 'contact-us-page-contact-people' ); ?>:</label> <input disabled="disabled" type="checkbox" id="enable_google_map" name="enable_google_map" value="1" <?php if ( $people_contact_location_map_settings['hide_maps_frontend'] != 1 ) echo 'checked="checked"'; ?> /> <span><?php esc_html_e('Check to enable google location map for this group.', 'contact-us-page-contact-people' ); ?></span>
                 </p>
-                <p><label for="people_show_group_title"><?php _e('Group Title', 'contact-us-page-contact-people' ); ?>:</label> <input disabled="disabled" type="checkbox" id="people_show_group_title" name="people_show_group_title" value="1" checked="checked" /> <span><?php _e('Check to show group title above Profiles.', 'contact-us-page-contact-people' ); ?></span>
+                <p><label for="people_show_group_title"><?php esc_html_e('Group Title', 'contact-us-page-contact-people' ); ?>:</label> <input disabled="disabled" type="checkbox" id="people_show_group_title" name="people_show_group_title" value="1" checked="checked" /> <span><?php esc_html_e('Check to show group title above Profiles.', 'contact-us-page-contact-people' ); ?></span>
                 </p>
 
 			</div>
             <div style="clear:both;height:0px"></div>
-            <p><input disabled="disabled" type="button" class="button button-primary" value="<?php _e('Insert Shortcode', 'contact-us-page-contact-people' ); ?>" />
-            <input type="button" class="button" onclick="tb_remove(); return false;" value="<?php _e('Cancel', 'contact-us-page-contact-people' ); ?>" />
+            <p><input disabled="disabled" type="button" class="button button-primary" value="<?php esc_attr_e('Insert Shortcode', 'contact-us-page-contact-people' ); ?>" />
+            <input type="button" class="button" onclick="tb_remove(); return false;" value="<?php esc_attr_e('Cancel', 'contact-us-page-contact-people' ); ?>" />
 			</p>
             </fieldset>
 		</div></div>
@@ -166,7 +166,7 @@ class Shortcode{
 		function people_contact_add_shortcode(){
 			var select_people = jQuery("#people_contact_item").val();
 			if (select_people == '') {
-				alert('<?php _e('Please select People', 'contact-us-page-contact-people' ); ?>');
+				alert('<?php echo esc_js( __('Please select People', 'contact-us-page-contact-people' ) ); ?>');
 				return false;
 			}
 			var people_contact_align = jQuery("#people_contact_align").val();

@@ -592,7 +592,7 @@ class Fonts_Face extends Admin_UI
 
 		asort( $default_fonts );
 
-		$default_fonts = array_merge( array( '' => __( 'Default' ) ), $default_fonts );
+		$default_fonts = array_merge( array( '' => __( 'Default', 'contact-us-page-contact-people' ) ), $default_fonts );
 
 		return $default_fonts;
 	}
@@ -679,14 +679,8 @@ class Fonts_Face extends Admin_UI
 			if ( trim( $fonts ) != '' ) {
 				$fonts = str_replace( " ","+",$fonts);
 
-				if ( $echo ) {
-					echo "\n<!-- Google Webfonts -->\n";
-					echo '<link href="http'. ( is_ssl() ? 's' : '' ) .'://fonts.googleapis.com/css?family=' . esc_attr( $fonts ) .'" rel="stylesheet" type="text/css" />'."\n";
-				} else {
-					$output .= "\n<!-- Google Webfonts -->\n";
-					$output .= '<link href="http'. ( is_ssl() ? 's' : '' ) .'://fonts.googleapis.com/css?family=' . esc_attr( $fonts ) .'" rel="stylesheet" type="text/css" />'."\n";
-					$output = str_replace( '|"','"',$output);
-				}
+				// Load the Google Fonts stylesheet through the enqueue API (both modes).
+				wp_enqueue_style( $this->plugin_name . '-google-webfonts', 'https://fonts.googleapis.com/css?family=' . rtrim( $fonts, '|' ), array(), PEOPLE_CONTACT_VERSION );
 			}
 		}
 

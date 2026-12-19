@@ -379,7 +379,7 @@ class Main {
 
 				var myOptions = {
 					zoom: <?php echo (int) $zoom_level;?>,
-					mapTypeId: google.maps.MapTypeId.<?php echo esc_js( $map_type ); ?>
+					mapTypeId: google.maps.MapTypeId.<?php echo Contact_Functions::map_type( $map_type ); ?>
 				}
 				var map = new google.maps.Map(document.getElementById("map_canvas<?php echo absint( $unique_id ); ?>"), myOptions);
 
@@ -450,7 +450,7 @@ class Main {
 						trim( esc_attr( stripslashes( $value['c_fax'] ) ) ),
 						trim( esc_attr( stripslashes( $value['c_mobile'] ) ) ),
 						trim( esc_url( stripslashes( $value['c_website'] ) ) ),
-						trim( esc_attr( stripslashes( $value['c_email'] ) ) ),
+						( '' !== trim( $value['c_email'] ) ? '1' : '' ),
 					);
 			?>
 			sites<?php echo absint( $unique_id ); ?>.push(<?php echo wp_json_encode( $profile_item ); ?>);

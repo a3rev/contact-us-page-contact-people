@@ -34,6 +34,7 @@ class Contact_Functions
 		else $contact_success = __("Thanks for your contact - we'll be in touch with you as soon as possible!", 'contact-us-page-contact-people' );
 		
 		$to_email = esc_attr( stripslashes( $profile_data['to_email'] ) );
+		if ( '' == trim( $to_email ) ) return $contact_success;
 			
 		if ( $people_email_inquiry_global_settings['email_from_name'] == '' )
 			$from_name = ( function_exists('icl_t') ? icl_t( 'WP', 'Blog Title', get_option('blogname') ) : get_option('blogname') );
@@ -477,6 +478,11 @@ class Contact_Functions
 		return $page_id;
 	}
 	
+	// Google Maps map types the map settings can hold; any other value is shown as ROADMAP.
+	public static function map_type( $map_type ) {
+		return in_array( strtoupper( $map_type ), array( 'ROADMAP', 'SATELLITE', 'HYBRID', 'TERRAIN' ), true ) ? strtoupper( $map_type ) : 'ROADMAP';
+	}
+
 	public static function people_contact_register_sidebar() {
 		global $wpdb;
 		register_sidebar(array(

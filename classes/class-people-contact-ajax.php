@@ -32,6 +32,7 @@ class Ajax
 	}
 
 	public function email_inquiry_submit_form_ajax() {
+		global $people_email_inquiry_global_settings;
 
 		$json_var = array(
 			'status'  => 'error',
@@ -80,6 +81,11 @@ class Ajax
 
 		// Only mail a copy to the submitter when they gave a valid address (prevents relaying to arbitrary recipients).
 		if ( 1 == $send_copy_yourself && ! is_email( $your_email ) ) {
+			$send_copy_yourself = 0;
+		}
+
+		// The copy is sent only when "Send Copy to Sender" is on.
+		if ( 'no' === $people_email_inquiry_global_settings['send_copy'] ) {
 			$send_copy_yourself = 0;
 		}
 

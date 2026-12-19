@@ -268,7 +268,7 @@ class Widget extends \WP_Widget {
 					);
 
 					$send_copy_yourself = 0;
-					if( isset( $_POST['sendCopy'] ) ) {
+					if( $enable_widget_send_copy && isset( $_POST['sendCopy'] ) ) {
 						$send_copy_yourself = 1;
 					}
 

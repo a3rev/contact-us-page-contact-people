@@ -4,7 +4,7 @@ Contributors: a3rev, nguyencongtuan
 Tags: Contact Us, Contact Us Page, WordPress Contact Us, People Contact, Contact Forms
 Requires at least: 6.0
 Tested up to: 7.2
-Stable tag: 3.8.5
+Stable tag: 3.8.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -134,6 +134,10 @@ Want to add a new language to WP Email Template! You can contribute via [transla
 
 == Changelog ==
 
+= 3.8.6 - 2026/12/19 =
+* This maintenance release has security hardening.
+* Security - Hardened the email enquiry and contact widget form submissions, the profile map output, the shortcode generator and the contact widget form shortcode setting.
+
 = 3.8.5 - 2026/12/14 =
 * Tweak - Coding standards update from a WordPress Plugin Check review: output escaping, translation strings, database queries and asset loading. Tested for compatibility with WordPress 7.2
 
@@ -182,6 +186,9 @@ Want to add a new language to WP Email Template! You can contribute via [transla
 The full changelog, back to 1.0.0, is in [changelog.txt](https://plugins.svn.wordpress.org/contact-us-page-contact-people/trunk/changelog.txt).
 
 == Upgrade Notice ==
+
+= 3.8.6 =
+* This maintenance release has security hardening. Update recommended.
 
 = 3.8.5 =
 * This maintenance release has coding standards updates and compatibility with WordPress 7.2.

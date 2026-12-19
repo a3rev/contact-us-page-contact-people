@@ -90,6 +90,7 @@ class Contact_Widget extends FrameWork\Admin_UI
 		add_action( $this->plugin_name . '-' . $this->form_key . '_settings_end', array( $this, 'include_script' ) );
 		add_action( $this->plugin_name . '_set_default_settings' , array( $this, 'set_default_settings' ) );
 		add_action( $this->plugin_name . '_get_all_settings' , array( $this, 'get_settings' ) );
+		add_action( $this->plugin_name . '-' . $this->form_key . '_before_settings_save', array( $this, 'filter_form_shortcode' ) );
 	}
 	
 	/*-----------------------------------------------------------------------------------*/
@@ -116,6 +117,17 @@ class Contact_Widget extends FrameWork\Admin_UI
 	/*-----------------------------------------------------------------------------------*/
 	public function get_settings() {		
 		$GLOBALS[$this->plugin_prefix.'admin_interface']->get_settings( $this->form_fields, $this->option_name );
+	}
+
+	/*-----------------------------------------------------------------------------------*/
+	/* filter_form_shortcode()
+	/* As in the WordPress Text widget, markup in the Form Shortcode is filtered for users who cannot post unfiltered HTML. */
+	/* The widget decodes the saved value once before output, so the filtered value is saved encoded. */
+	/*-----------------------------------------------------------------------------------*/
+	public function filter_form_shortcode() {
+		if ( ! current_user_can( 'unfiltered_html' ) && isset( $_POST['people_contact_widget_email_contact_form']['widget_input_shortcode'] ) ) {
+			$_POST['people_contact_widget_email_contact_form']['widget_input_shortcode'] = wp_slash( htmlspecialchars( wp_kses_post( htmlspecialchars_decode( wp_unslash( $_POST['people_contact_widget_email_contact_form']['widget_input_shortcode'] ) ) ) ) );
+		}
 	}
 	
 	/**
@@ -554,7 +566,7 @@ function initialize(){
   var options = {
 	zoom: <?php echo absint( $people_contact_widget_maps['widget_zoom_level'] ); ?>,
 	center: latlng_center,
-	mapTypeId: google.maps.MapTypeId.<?php echo esc_js( $people_contact_widget_maps['widget_map_type'] ); ?>
+	mapTypeId: google.maps.MapTypeId.<?php echo \A3Rev\ContactPeople\Contact_Functions::map_type( $people_contact_widget_maps['widget_map_type'] ); ?>
   };
 
   map = new google.maps.Map(document.getElementById("map_canvas"), options);

@@ -75,6 +75,8 @@ class Shortcode{
 	}
 
 	public function people_contact_generator_popup() {
+		if ( ! current_user_can( 'edit_posts' ) && ! current_user_can( 'edit_pages' ) ) return;
+
 		global $people_contact_location_map_settings;
 		$contacts = Data\Profile::get_results('', 'c_order ASC', '', 'ARRAY_A');
 		$all_categories = array ( array('id' => 1, 'category_name' => __('Profile Group', 'contact-us-page-contact-people' ) ) );

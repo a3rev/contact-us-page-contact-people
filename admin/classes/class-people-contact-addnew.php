@@ -16,7 +16,7 @@ class AddNew
 {
 	public static function profile_form_action() {
 
-		if ( !is_admin() && ! current_user_can( 'manage_options' ) ) return ;
+		if ( !is_admin() || ! current_user_can( 'manage_options' ) ) return ;
 
 		$correct_address = false;
 		if ( isset( $_POST['update_contact'] ) || isset( $_POST['add_new_contact'] ) ) {
@@ -144,7 +144,7 @@ class AddNew
 				}
 			}
 			if ( trim($data['c_latitude']) != '' && trim($data['c_longitude']) != '' ) {
-				$latlng_center = $latlng = $data['c_latitude'].','.$data['c_longitude'];
+				$latlng_center = $latlng = (float) $data['c_latitude'].','.(float) $data['c_longitude'];
 			}
 			$bt_value = __('Update', 'contact-us-page-contact-people' );
 
@@ -440,7 +440,7 @@ class AddNew
 				zoom: <?php echo absint( $zoom_level ); ?>,
 				center: latlng_center,
 
-				mapTypeId: google.maps.MapTypeId.<?php echo esc_js( $map_type ); ?>
+				mapTypeId: google.maps.MapTypeId.<?php echo \A3Rev\ContactPeople\Contact_Functions::map_type( $map_type ); ?>
 			  };
 
 			  map = new google.maps.Map(document.getElementById("map_canvas"), options);

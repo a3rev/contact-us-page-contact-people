@@ -134,7 +134,7 @@ Want to add a new language to WP Email Template! You can contribute via [transla
 
 == Changelog ==
 
-= 3.8.6 - 2026/12/19 =
+= 3.8.6 - 2026/12/21 =
 * This maintenance release has security hardening.
 * Security - Hardened the email enquiry and contact widget form submissions, the profile map output, the shortcode generator and the contact widget form shortcode setting.
 
